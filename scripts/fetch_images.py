@@ -119,5 +119,31 @@ def main():
     json.dump(credits, open(cpath, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
 
+def review(keys_and_queries):
+    """Save up to 8 small candidate thumbnails per query into review/ so a person can pick one."""
+    from PIL import Image
+    out = os.path.join(ROOT, "review")
+    os.makedirs(out, exist_ok=True)
+    listing = {}
+    for kq in keys_and_queries:
+        key, q = kq.split("=", 1)
+        listing[key] = []
+        for i, f in enumerate(list(search_file(q))[:8]):
+            info = commons_info(f)
+            if not info:
+                continue
+            data = get(info["url"], raw=True)
+            if not data:
+                continue
+            im = Image.open(io.BytesIO(data)).convert("RGB")
+            im.thumbnail((360, 360))
+            im.save(os.path.join(out, f"{key}-{i}.jpg"), "JPEG", quality=75)
+            listing[key].append({"n": i, "file": f})
+    json.dump(listing, open(os.path.join(out, "list.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
 if __name__ == "__main__":
-    main()
+    if "--review" in sys.argv:
+        review(sys.argv[sys.argv.index("--review") + 1:])
+    else:
+        main()
