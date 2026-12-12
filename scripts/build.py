@@ -40,6 +40,8 @@ def copy_static():
     for f in ("index.html", "phrases.json", "favicon.svg"):
         if os.path.exists(os.path.join(ROOT, f)):
             shutil.copy(os.path.join(ROOT, f), DIST)
+    if os.path.isdir(os.path.join(ROOT, "img")):
+        shutil.copytree(os.path.join(ROOT, "img"), os.path.join(DIST, "img"))
 
 
 async def make_audio():
@@ -104,9 +106,37 @@ def fetch_news():
     print(f"news: {len(out['local'])} local, {len(out['national'])} national")
 
 
+def fetch_rates():
+    """Official National Bank of Romania (BNR) reference rates: lei per unit of each currency, last 10 days."""
+    import urllib.request, xml.etree.ElementTree as ET
+    try:
+        req = urllib.request.Request("https://www.bnr.ro/nbrfxrates10days.xml", headers={"User-Agent": "Mozilla/5.0"})
+        root = ET.fromstring(urllib.request.urlopen(req, timeout=30).read())
+    except Exception as e:
+        print("rates failed:", e)
+        return
+    ns = {"b": root.tag.split("}")[0].strip("{")}
+    days = []
+    for cube in root.iter("{%s}Cube" % ns["b"]):
+        r = {}
+        for rate in cube.findall("b:Rate", ns):
+            mult = float(rate.get("multiplier", "1"))
+            r[rate.get("currency")] = round(float(rate.text) / mult, 4)
+        days.append({"date": cube.get("date"), "rates": r})
+    days.sort(key=lambda d: d["date"])
+    if not days:
+        return
+    keep = ["GBP", "EUR", "USD", "CHF", "HUF", "MDL"]
+    out = {"source": "BNR", "date": days[-1]["date"], "rates": {k: days[-1]["rates"].get(k) for k in keep},
+           "history": [{"date": d["date"], "GBP": d["rates"].get("GBP"), "EUR": d["rates"].get("EUR")} for d in days]}
+    json.dump(out, open(os.path.join(DIST, "rates.json"), "w"), indent=0)
+    print("rates:", out["date"], out["rates"])
+
+
 if __name__ == "__main__":
     copy_static()
     if "--no-audio" not in sys.argv:
         asyncio.run(make_audio())
     if "--no-news" not in sys.argv:
         fetch_news()
+        fetch_rates()

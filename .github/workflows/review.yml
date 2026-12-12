@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       queries:
-        description: 'Space-separated key=search pairs, e.g. bran="Bran Castle"'
+        description: 'Semicolon-separated key=search pairs, e.g. bran=Bran Castle; delta=Danube Delta'
         required: true
 
 permissions:
@@ -19,7 +19,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install --quiet pillow
-      - run: eval "python scripts/fetch_images.py --review ${{ inputs.queries }}"
+      - env:
+          Q: ${{ inputs.queries }}
+        run: python scripts/fetch_images.py --review "$Q"
       - run: |
           git add review
           git diff --cached --quiet && exit 0

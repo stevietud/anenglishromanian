@@ -125,7 +125,7 @@ def review(keys_and_queries):
     out = os.path.join(ROOT, "review")
     os.makedirs(out, exist_ok=True)
     listing = {}
-    for kq in keys_and_queries:
+    for kq in [x.strip() for x in " ".join(keys_and_queries).split(";") if "=" in x]:
         key, q = kq.split("=", 1)
         listing[key] = []
         for i, f in enumerate(list(search_file(q))[:8]):
