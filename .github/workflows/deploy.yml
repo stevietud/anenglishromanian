@@ -31,6 +31,8 @@ jobs:
         if: env.CF_TOKEN != ''
         run: |
           t=$(printf '%s' "$CF_TOKEN" | sed 's/^[[:space:]]*[Bb]earer[[:space:]]*//' | tr -d '[:space:]"')
+          # If a whole snippet was pasted (e.g. Cloudflare's "test this token" curl command), pull out the 40-character token
+          if [ ${#t} -ne 40 ]; then c=$(printf '%s' "$CF_TOKEN" | grep -oE '[A-Za-z0-9_-]{40,}' | awk 'length($0)==40' | head -1); [ -n "$c" ] && t=$c; fi
           echo "::add-mask::$t"
           echo "CFT=$t" >> "$GITHUB_ENV"
           echo "Token check: ${#t} characters (Cloudflare API tokens are usually 40), other chars: '$(printf '%s' "$t" | tr -d 'A-Za-z0-9_-' | head -c 5 | sed 's/./?/g')'"
