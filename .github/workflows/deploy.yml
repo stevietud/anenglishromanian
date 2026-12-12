@@ -32,10 +32,10 @@ jobs:
         run: |
           t=$(printf '%s' "$CF_TOKEN" | sed 's/^[[:space:]]*[Bb]earer[[:space:]]*//' | tr -d '[:space:]"')
           # If a whole snippet was pasted (e.g. Cloudflare's "test this token" curl command), pull out the 40-character token
-          if [ ${#t} -ne 40 ]; then c=$(printf '%s' "$CF_TOKEN" | grep -oE '[A-Za-z0-9_-]{40,}' | awk 'length($0)==40' | head -1); [ -n "$c" ] && t=$c; fi
+          c=$(printf '%s' "$CF_TOKEN" | tr '\n' ' ' | grep -oE '[Bb]earer[[:space:]]+[A-Za-z0-9_.-]+' | head -1 | sed -E 's/^[Bb]earer[[:space:]]+//')
+          [ -n "$c" ] && t=$c
           echo "::add-mask::$t"
           echo "CFT=$t" >> "$GITHUB_ENV"
-          echo "Token shape (letters/digits shown as x): $(printf '%s' "$CF_TOKEN" | sed 's/[A-Za-z0-9]/x/g' | tr '\n' '|' | sed 's/xxxx*/x+/g')"
           echo "Token check: ${#t} characters (Cloudflare API tokens are usually 40), other chars: '$(printf '%s' "$t" | tr -d 'A-Za-z0-9_-' | head -c 5 | sed 's/./?/g')'"
           curl -s -H "Authorization: Bearer $t" https://api.cloudflare.com/client/v4/user/tokens/verify | python3 -c 'import sys,json;j=json.load(sys.stdin);print("Verify:",j.get("success"),[e.get("message") for e in j.get("errors",[])],(j.get("result") or {}).get("status"))'
 
