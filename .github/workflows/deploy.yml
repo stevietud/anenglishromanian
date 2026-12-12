@@ -27,6 +27,13 @@ jobs:
         if: env.CF_TOKEN == ''
         run: echo "::warning::CLOUDFLARE_API_TOKEN secret is not set, so nothing was deployed."
 
+      - name: Tidy token (strips spaces, line breaks or a pasted "Bearer ")
+        if: env.CF_TOKEN != ''
+        run: |
+          t=$(printf '%s' "$CF_TOKEN" | sed 's/^[[:space:]]*[Bb]earer[[:space:]]*//' | tr -d '[:space:]"')
+          echo "::add-mask::$t"
+          echo "CF_TOKEN=$t" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@v4
         if: env.CF_TOKEN != ''
 
@@ -63,7 +70,8 @@ jobs:
         if: env.CF_TOKEN != ''
         uses: cloudflare/wrangler-action@v3
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          wranglerVersion: "4.173.1"
+          apiToken: ${{ env.CF_TOKEN }}
           accountId: ${{ env.ACCOUNT_ID }}
           command: pages deploy dist --project-name=${{ env.PROJECT }} --branch=main --commit-dirty=true
 
