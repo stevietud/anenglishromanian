@@ -79,17 +79,34 @@ nav.top a:hover{color:var(--yellow)}
   <div class="stripe"></div>
 </header>
 <nav class="top" aria-label="Sections"><div class="wrap">
-  <a href="#home">Tăbărăști</a><a href="#weather">Weather</a><a href="#news">News</a><a href="#places">Places</a><a href="#hiking">Hiking</a><a href="#food">Food</a><a href="#flights">Flights</a><a href="#money">Money</a><a href="#phrases">Phrases</a>
+  <a href="#home">Tăbărăști</a><a href="#money">Money</a><a href="#weather">Weather</a><a href="#news">News</a><a href="#places">Places</a><a href="#hiking">Hiking</a><a href="#food">Food</a><a href="#flights">Flights</a><a href="#phrases">Phrases</a>
 </div></nav>
 
 <style>
-.gal{background:var(--navy);padding:18px 0 22px}
-.gal .row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px;max-width:1236px;margin:0 auto;scrollbar-width:thin}
-.gal figure{margin:0;flex:0 0 min(78vw,340px);scroll-snap-align:start;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#0d1c40}
+.gal{background:var(--navy);padding:18px 0 20px}
+.car{position:relative;max-width:1236px;margin:0 auto}
+.gal .row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:0 18px;scrollbar-width:none}
+.gal .row::-webkit-scrollbar{display:none}
+.gal figure{margin:0;flex:0 0 min(86vw,560px);scroll-snap-align:center;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:#0d1c40}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
-.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-weight:600;font-size:15px}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-weight:600;font-size:16px}
+.car .nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;padding:0;justify-content:center;background:rgba(255,255,255,.92);color:#0b1533;font-size:24px;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:2}
+.car .prev{left:8px}.car .next{right:8px}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.dots button{width:10px;height:10px;min-height:0;padding:0;border-radius:50%;background:rgba(255,255,255,.35)}
+.dots button[aria-current=true]{background:var(--yellow);width:26px;border-radius:5px}
+.dots button::after{content:"";position:absolute;inset:-12px}
+.dots button{position:relative}
+@media(max-width:600px){.car .nav{width:40px;height:40px;font-size:20px}}
 </style>
-<section class="gal" aria-label="Romania in pictures"><div class="row" id="gallery"></div></section>
+<section class="gal" aria-roledescription="carousel" aria-label="Romania in pictures">
+  <div class="car">
+    <button type="button" class="nav prev" id="galPrev" aria-label="Previous photo">‹</button>
+    <div class="row" id="gallery" tabindex="0" aria-live="polite"></div>
+    <button type="button" class="nav next" id="galNext" aria-label="Next photo">›</button>
+  </div>
+  <div class="dots" id="galDots"></div>
+</section>
 
 <style>
 .home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
@@ -124,6 +141,47 @@ nav.top a:hover{color:var(--yellow)}
 </section>
 
 <style>
+.money{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.rates{display:grid;gap:10px}
+.rate{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.rate .cur{font-family:Archivo;font-weight:800;font-size:22px;color:#fff;background:var(--blue);border-radius:10px;padding:4px 10px}
+.rate:nth-child(2) .cur{background:var(--red)}.rate:nth-child(3) .cur{background:#0b1533}
+.rate .v{font-family:Archivo;font-weight:800;font-size:28px;text-align:right}
+.rate .chg{grid-column:2/4;font-size:13px;color:var(--mute);text-align:right}
+.rate .name{font-weight:600}
+.spark{display:flex;align-items:flex-end;gap:3px;height:34px}
+.spark i{flex:1;background:var(--yellow);border-radius:3px 3px 0 0;min-height:3px}
+.others{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.others span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.fx{background:var(--blue);color:#fff;border-radius:18px;padding:18px}
+.fx h3{margin-bottom:8px}
+.fx .r{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.fx input,.fx select{background:#fff;color:#0b1533;border:0;width:100%}
+.fx .lab{font-size:13px;color:#c9d6ff}
+.fx .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fx .quick span{background:rgba(255,255,255,.12);border-radius:8px;padding:4px 10px;font-size:14px}
+@media(max-width:860px){.money{grid-template-columns:1fr}}
+</style>
+<section class="sec alt" id="money">
+  <div class="wrap">
+    <h2>Exchange rates</h2>
+    <p class="kicker" id="rateKicker">Official National Bank of Romania (BNR) reference rates, updated every working day.</p>
+    <div class="money">
+      <div>
+        <div class="rates" id="rates"><div class="rate"><span class="cur">GBP</span><span class="name">Loading rates…</span><span class="v">–</span></div></div>
+        <div class="others" id="otherRates"></div>
+      </div>
+      <div class="fx">
+        <h3>Pounds ↔ lei</h3>
+        <div class="r"><label><span class="lab">GBP £</span><input id="gbp" type="number" inputmode="decimal" value="100"></label><span aria-hidden="true">⇄</span><label><span class="lab">RON lei</span><input id="ron" type="number" inputmode="decimal"></label></div>
+        <div class="quick" id="quick"></div>
+        <p class="lab" id="fxNote" style="margin:10px 0 0">Loading today's rate…</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
 .wx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px}
 .now{background:var(--blue);color:#fff;border-radius:18px;padding:22px;position:relative;overflow:hidden}
 .now .temp{font-family:Archivo;font-size:clamp(64px,10vw,96px);font-weight:800;line-height:1}
@@ -140,7 +198,7 @@ nav.top a:hover{color:var(--yellow)}
 @media(max-width:860px){.wx{grid-template-columns:1fr}.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:420px){.days{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
-<section class="sec alt" id="weather">
+<section class="sec" id="weather">
   <div class="wrap">
     <h2>Weather in Tăbărăști</h2>
     <p class="kicker">Live from Open-Meteo, with today in Manchester alongside for comparison.</p>
@@ -288,46 +346,6 @@ nav.top a:hover{color:var(--yellow)}
 </section>
 
 
-<style>
-.money{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
-.rates{display:grid;gap:10px}
-.rate{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center}
-.rate .cur{font-family:Archivo;font-weight:800;font-size:22px;color:#fff;background:var(--blue);border-radius:10px;padding:4px 10px}
-.rate:nth-child(2) .cur{background:var(--red)}.rate:nth-child(3) .cur{background:#0b1533}
-.rate .v{font-family:Archivo;font-weight:800;font-size:28px;text-align:right}
-.rate .chg{grid-column:2/4;font-size:13px;color:var(--mute);text-align:right}
-.rate .name{font-weight:600}
-.spark{display:flex;align-items:flex-end;gap:3px;height:34px}
-.spark i{flex:1;background:var(--yellow);border-radius:3px 3px 0 0;min-height:3px}
-.others{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.others span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
-.fx{background:var(--blue);color:#fff;border-radius:18px;padding:18px}
-.fx h3{margin-bottom:8px}
-.fx .r{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
-.fx input,.fx select{background:#fff;color:#0b1533;border:0;width:100%}
-.fx .lab{font-size:13px;color:#c9d6ff}
-.fx .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.fx .quick span{background:rgba(255,255,255,.12);border-radius:8px;padding:4px 10px;font-size:14px}
-@media(max-width:860px){.money{grid-template-columns:1fr}}
-</style>
-<section class="sec alt" id="money">
-  <div class="wrap">
-    <h2>Exchange rates</h2>
-    <p class="kicker" id="rateKicker">Official National Bank of Romania (BNR) reference rates, updated every working day.</p>
-    <div class="money">
-      <div>
-        <div class="rates" id="rates"><div class="rate"><span class="cur">GBP</span><span class="name">Loading rates…</span><span class="v">–</span></div></div>
-        <div class="others" id="otherRates"></div>
-      </div>
-      <div class="fx">
-        <h3>Pounds ↔ lei</h3>
-        <div class="r"><label><span class="lab">GBP £</span><input id="gbp" type="number" inputmode="decimal" value="100"></label><span aria-hidden="true">⇄</span><label><span class="lab">RON lei</span><input id="ron" type="number" inputmode="decimal"></label></div>
-        <div class="quick" id="quick"></div>
-        <p class="lab" id="fxNote" style="margin:10px 0 0">Loading today's rate…</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <style>
 .ph-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
@@ -437,6 +455,26 @@ const PLACES=[
 $('#placeGrid').innerHTML=PLACES.map(p=>`<article class="card place ph" style="--c:${p.c}"><div class="pic"><img src="img/${p.i}.jpg" alt="${esc(p.n)}" loading="lazy" onerror="this.parentNode.remove()"></div><div class="body"><span class="tag">${esc(p.ro)}</span><h3>${esc(p.n)}</h3><span class="drive">🚗 ${esc(p.d)}</span><p>${esc(p.t)}</p><a class="go" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent('Tăbărăști, Buzău')}&destination=${encodeURIComponent(p.q)}" target="_blank" rel="noopener">Directions →</a></div></article>`).join('');
 const GAL=[['hike-buzau','Lacul Vulturilor, Buzău Mountains'],['siriu','Lake Siriu'],['berca','Berca mud volcanoes'],['brasov','Piața Sfatului, Brașov'],['peles','Peleș Castle, Sinaia'],['hike-bucegi','The Sphinx, Bucegi'],['sighisoara','Sighișoara clock tower'],['bran','Bran Castle'],['sibiu','Piața Mare, Sibiu'],['blacksea','Mamaia, Black Sea'],['hike-fagaras','Moldoveanu, Făgăraș'],['bucharest','Palace of the Parliament, Bucharest']];
 $('#gallery').innerHTML=GAL.map(([k,c])=>`<figure><img src="img/${k}.jpg" alt="${esc(c)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+{
+  const row=$('#gallery'),dots=$('#galDots');
+  const figs=()=>[...row.querySelectorAll('figure')];
+  let cur=0,timer=null;
+  const go=(i,user)=>{const f=figs();if(!f.length)return;cur=(i+f.length)%f.length;const r=row.getBoundingClientRect(),b=f[cur].getBoundingClientRect();row.scrollBy({left:(b.left+b.width/2)-(r.left+r.width/2),behavior:'smooth'});mark();if(user)stop()};
+  const drawDots=()=>{dots.innerHTML=figs().map((f,i)=>`<button type="button" aria-label="Photo ${i+1}: ${esc(f.querySelector('figcaption').textContent)}" aria-current="${i===cur}"></button>`).join('')};
+  const mark=()=>{[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i===cur))};
+  let st;row.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const r=row.getBoundingClientRect(),mid=r.left+r.width/2;let best=0,bd=1e9;figs().forEach((x,i)=>{const b=x.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-mid);if(d<bd){bd=d;best=i}});if(row.scrollLeft+row.clientWidth>=row.scrollWidth-4)best=figs().length-1;if(row.scrollLeft<=4)best=0;cur=best;mark()},80)},{passive:true});
+  $('#galPrev').addEventListener('click',()=>go(cur-1,1));$('#galNext').addEventListener('click',()=>go(cur+1,1));
+  dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...dots.children].indexOf(b),1)});
+  row.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1,1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1,1)}});
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start=()=>{if(!reduce&&!timer)timer=setInterval(()=>go(cur+1),5000)};
+  const stop=()=>{clearInterval(timer);timer=null};
+  row.addEventListener('pointerdown',stop);row.addEventListener('mouseenter',stop);row.addEventListener('mouseleave',start);row.addEventListener('focusin',stop);
+  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+  // images that fail remove their figure: redraw dots after load settles
+  setTimeout(()=>{drawDots();mark()},50);window.addEventListener('load',()=>{drawDots();mark()});
+  start();
+}
 
 // hiking
 const HIKES=[
