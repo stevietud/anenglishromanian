@@ -32,7 +32,7 @@ jobs:
         run: |
           t=$(printf '%s' "$CF_TOKEN" | sed 's/^[[:space:]]*[Bb]earer[[:space:]]*//' | tr -d '[:space:]"')
           echo "::add-mask::$t"
-          echo "CF_TOKEN=$t" >> "$GITHUB_ENV"
+          echo "CFT=$t" >> "$GITHUB_ENV"
 
       - uses: actions/checkout@v4
         if: env.CF_TOKEN != ''
@@ -60,9 +60,9 @@ jobs:
         if: env.CF_TOKEN != ''
         run: |
           api="https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/pages/projects"
-          code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $CF_TOKEN" "$api/$PROJECT")
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $CFT" "$api/$PROJECT")
           if [ "$code" != "200" ]; then
-            curl -s -X POST -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
+            curl -s -X POST -H "Authorization: Bearer $CFT" -H "Content-Type: application/json" \
               "$api" --data "{\"name\":\"$PROJECT\",\"production_branch\":\"main\"}" | head -c 400; echo
           fi
 
@@ -71,7 +71,7 @@ jobs:
         uses: cloudflare/wrangler-action@v3
         with:
           wranglerVersion: "4.173.1"
-          apiToken: ${{ env.CF_TOKEN }}
+          apiToken: ${{ env.CFT }}
           accountId: ${{ env.ACCOUNT_ID }}
           command: pages deploy dist --project-name=${{ env.PROJECT }} --branch=main --commit-dirty=true
 
@@ -79,7 +79,7 @@ jobs:
         if: env.CF_TOKEN != '' && github.event_name != 'schedule'
         continue-on-error: true
         run: |
-          H=(-H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json")
+          H=(-H "Authorization: Bearer $CFT" -H "Content-Type: application/json")
           api="https://api.cloudflare.com/client/v4"
           curl -s -X POST "${H[@]}" "$api/accounts/$ACCOUNT_ID/pages/projects/$PROJECT/domains" --data "{\"name\":\"$DOMAIN\"}" | head -c 300; echo
           zone=$(curl -s "${H[@]}" "$api/zones?name=$ZONE" | python3 -c 'import sys,json;r=json.load(sys.stdin)["result"];print(r[0]["id"] if r else "")')
