@@ -64,26 +64,32 @@ nav.top a:hover{color:var(--yellow)}
         <div class="clock"><b id="tUK">--:--</b><span>England · 2 hours behind</span></div>
       </div>
     </div>
-    <div class="flag" role="img" aria-label="Union Jack and Romanian tricolour joined together">
+    <div class="flag" role="img" aria-label="The flag of England joined with the Romanian tricolour">
       <svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
-        <defs><clipPath id="ukc"><polygon points="0,0 120,0 0,90"/></clipPath><clipPath id="jk"><rect width="120" height="90"/></clipPath></defs>
+        <defs><clipPath id="eng"><polygon points="0,0 120,0 0,90"/></clipPath></defs>
         <rect width="40" height="90" fill="#002B7F"/><rect x="40" width="40" height="90" fill="#FCD116"/><rect x="80" width="40" height="90" fill="#CE1126"/>
-        <g clip-path="url(#ukc)">
-          <rect width="120" height="90" fill="#012169"/>
-          <path d="M0,0 120,90M120,0 0,90" stroke="#fff" stroke-width="18"/>
-          <path d="M0,0 120,90M120,0 0,90" stroke="#C8102E" stroke-width="6"/>
-          <path d="M60,0v90M0,45h120" stroke="#fff" stroke-width="30"/>
-          <path d="M60,0v90M0,45h120" stroke="#C8102E" stroke-width="18"/>
+        <g clip-path="url(#eng)">
+          <rect width="120" height="90" fill="#fff"/>
+          <rect x="51" width="18" height="90" fill="#CE1124"/><rect y="36" width="120" height="18" fill="#CE1124"/>
         </g>
-        <line x1="120" y1="0" x2="0" y2="90" stroke="#fff" stroke-width="2.5"/>
+        <line x1="120" y1="0" x2="0" y2="90" stroke="#0b1533" stroke-opacity=".25" stroke-width="1.2"/>
       </svg>
     </div>
   </div>
   <div class="stripe"></div>
 </header>
 <nav class="top" aria-label="Sections"><div class="wrap">
-  <a href="#home">Tăbărăști</a><a href="#weather">Weather</a><a href="#news">News</a><a href="#places">Places</a><a href="#hiking">Hiking</a><a href="#food">Food</a><a href="#flights">Flights</a><a href="#phrases">Phrases</a>
+  <a href="#home">Tăbărăști</a><a href="#weather">Weather</a><a href="#news">News</a><a href="#places">Places</a><a href="#hiking">Hiking</a><a href="#food">Food</a><a href="#flights">Flights</a><a href="#money">Money</a><a href="#phrases">Phrases</a>
 </div></nav>
+
+<style>
+.gal{background:var(--navy);padding:18px 0 22px}
+.gal .row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 18px;max-width:1236px;margin:0 auto;scrollbar-width:thin}
+.gal figure{margin:0;flex:0 0 min(78vw,340px);scroll-snap-align:start;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#0d1c40}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-weight:600;font-size:15px}
+</style>
+<section class="gal" aria-label="Romania in pictures"><div class="row" id="gallery"></div></section>
 
 <style>
 .home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
@@ -92,6 +98,9 @@ nav.top a:hover{color:var(--yellow)}
 .fact b{font-family:Archivo;font-size:24px;display:block}
 .fact:nth-child(2){border-left-color:var(--red)}.fact:nth-child(3){border-left-color:var(--blue)}.fact:nth-child(4){border-left-color:var(--uk)}
 .home p{margin:0 0 12px}
+.homepic{margin:0 0 12px;border-radius:18px;overflow:hidden;position:relative;aspect-ratio:16/9}
+.homepic img{width:100%;height:100%;object-fit:cover;display:block}
+.homepic figcaption{position:absolute;left:0;right:0;bottom:0;padding:20px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.65));color:#fff;font-size:14px;font-weight:600}
 @media(max-width:760px){.home{grid-template-columns:1fr}}
 </style>
 <section class="sec" id="home">
@@ -102,11 +111,14 @@ nav.top a:hover{color:var(--yellow)}
       <p>Buzău is the nearest town for shops, the market, the hospital and the railway station. Main lines run from there to Bucharest, Brașov and the Black Sea. Inland, the Buzău Mountains and the curve of the Carpathians start within the hour. Bucharest's Otopeni airport is under two hours away by road.</p>
       <p>Buzău is known across Romania for its <strong>covrigi</strong> (pretzels), so buy them warm from a street kiosk. Just north of the city are the Berca mud volcanoes, a strange grey landscape of bubbling cones.</p>
     </div>
+    <div>
+    <figure class="homepic"><img src="img/buzau.jpg" alt="The Communal Palace in Buzău" loading="lazy"><figcaption>Buzău's Communal Palace, our nearest town</figcaption></figure>
     <div class="facts">
       <div class="fact"><b>Buzău County</b><span class="small">Muntenia, south-east Romania</span></div>
       <div class="fact"><b>EET · UTC+2</b><span class="small">Clocks go forward and back on the same dates as the UK</span></div>
       <div class="fact"><b>Lei (RON)</b><span class="small">Card is accepted almost everywhere. Carry some cash for markets.</span></div>
       <div class="fact"><b>112</b><span class="small">Police, ambulance and fire</span></div>
+    </div>
     </div>
   </div>
 </section>
@@ -167,10 +179,14 @@ nav.top a:hover{color:var(--yellow)}
 
 <style>
 .place{position:relative;overflow:hidden}
-.place::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--c,var(--blue))}
+.place::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--c,var(--blue));z-index:1}
 .place .drive{font-family:Archivo;font-weight:800;font-size:15px;color:var(--c,var(--blue))}
 :root[data-theme=dark] .place .drive,.place .drive{filter:none}
 .place .go{margin-top:auto;font-weight:600;font-size:14px}
+.card.ph{padding:0;overflow:hidden}
+.card.ph .pic{aspect-ratio:16/10;background:var(--soft);overflow:hidden}
+.card.ph .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.card.ph .body{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
 </style>
 <section class="sec alt" id="places">
   <div class="wrap">
@@ -206,7 +222,11 @@ nav.top a:hover{color:var(--yellow)}
 
 <style>
 .food{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
-.dish{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;border-top:6px solid var(--c)}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:16px;border-top:6px solid var(--c);overflow:hidden;display:flex;flex-direction:column}
+.dish .pic{aspect-ratio:4/3;overflow:hidden;background:var(--soft)}
+.dish .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.dish .body{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.dish .rec{margin-top:10px;font-weight:600;font-size:14px}
 .dish h3{font-size:22px}
 .dish .en{font-weight:600;color:var(--mute);font-size:14px;margin:2px 0 8px}
 .dish p{margin:0;font-size:15px}
@@ -214,7 +234,7 @@ nav.top a:hover{color:var(--yellow)}
 <section class="sec alt" id="food">
   <div class="wrap">
     <h2>Romanian food</h2>
-    <p class="kicker">Hearty, smoky and heavy on soured cream. Start with these.</p>
+    <p class="kicker">Hearty, smoky and heavy on soured cream. Start with these. Every dish has a full recipe in <a href="https://table.stevecunningham.org/#romanian">the Romanian Collection on The Grand Family Table</a>.</p>
     <div class="food" id="foodGrid"></div>
   </div>
 </section>
@@ -262,11 +282,48 @@ nav.top a:hover{color:var(--yellow)}
           <div class="route"><span class="code">BHX</span><div><b>Birmingham → Bucharest</b><div class="small">Ryanair and Wizz Air direct, around 10 a week</div></div></div>
         </div>
         <p class="small">Schedules change each season, so check the airline sites. From Otopeni to Tăbărăști is about 1¾ hours by car on the DN2/E85.</p>
-        <div class="fx">
-          <h3>Pounds ↔ lei</h3>
-          <div class="r"><label><span class="lab">GBP £</span><input id="gbp" type="number" inputmode="decimal" value="100"></label><span aria-hidden="true">⇄</span><label><span class="lab">RON lei</span><input id="ron" type="number" inputmode="decimal"></label></div>
-          <p class="lab" id="fxNote" style="margin:8px 0 0">Loading today's rate…</p>
-        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<style>
+.money{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start}
+.rates{display:grid;gap:10px}
+.rate{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.rate .cur{font-family:Archivo;font-weight:800;font-size:22px;color:#fff;background:var(--blue);border-radius:10px;padding:4px 10px}
+.rate:nth-child(2) .cur{background:var(--red)}.rate:nth-child(3) .cur{background:#0b1533}
+.rate .v{font-family:Archivo;font-weight:800;font-size:28px;text-align:right}
+.rate .chg{grid-column:2/4;font-size:13px;color:var(--mute);text-align:right}
+.rate .name{font-weight:600}
+.spark{display:flex;align-items:flex-end;gap:3px;height:34px}
+.spark i{flex:1;background:var(--yellow);border-radius:3px 3px 0 0;min-height:3px}
+.others{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.others span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.fx{background:var(--blue);color:#fff;border-radius:18px;padding:18px}
+.fx h3{margin-bottom:8px}
+.fx .r{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.fx input,.fx select{background:#fff;color:#0b1533;border:0;width:100%}
+.fx .lab{font-size:13px;color:#c9d6ff}
+.fx .quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.fx .quick span{background:rgba(255,255,255,.12);border-radius:8px;padding:4px 10px;font-size:14px}
+@media(max-width:860px){.money{grid-template-columns:1fr}}
+</style>
+<section class="sec alt" id="money">
+  <div class="wrap">
+    <h2>Exchange rates</h2>
+    <p class="kicker" id="rateKicker">Official National Bank of Romania (BNR) reference rates, updated every working day.</p>
+    <div class="money">
+      <div>
+        <div class="rates" id="rates"><div class="rate"><span class="cur">GBP</span><span class="name">Loading rates…</span><span class="v">–</span></div></div>
+        <div class="others" id="otherRates"></div>
+      </div>
+      <div class="fx">
+        <h3>Pounds ↔ lei</h3>
+        <div class="r"><label><span class="lab">GBP £</span><input id="gbp" type="number" inputmode="decimal" value="100"></label><span aria-hidden="true">⇄</span><label><span class="lab">RON lei</span><input id="ron" type="number" inputmode="decimal"></label></div>
+        <div class="quick" id="quick"></div>
+        <p class="lab" id="fxNote" style="margin:10px 0 0">Loading today's rate…</p>
       </div>
     </div>
   </div>
@@ -290,7 +347,7 @@ nav.top a:hover{color:var(--yellow)}
 .tr .links a{background:var(--yellow);color:#0b1533}
 .swap{background:var(--yellow);color:#0b1533}
 </style>
-<section class="sec alt" id="phrases">
+<section class="sec" id="phrases">
   <div class="wrap">
     <h2>Words &amp; phrases</h2>
     <p class="kicker">Everyday Romanian, with a rough guide to saying it. Tap ▶ to hear a native-sounding voice. Search in English or Romanian. Diacritics are optional, so "multumesc" finds "mulțumesc".</p>
@@ -314,10 +371,14 @@ nav.top a:hover{color:var(--yellow)}
 footer{background:var(--navy);color:#c5d1f5;padding:26px 0 34px;font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
 footer a{color:#fff}
+.credits{flex-basis:100%;order:3}
+.credits summary{cursor:pointer;color:#fff;font-weight:600}
+.credits ul{margin:8px 0 0;padding-left:18px;columns:2 280px;font-size:13px}
 </style>
 <div class="stripe"></div>
 <footer><div class="wrap">
   <span>© Steve Cunningham · An English Romanian</span>
+  <details class="credits"><summary>Photo credits</summary><ul id="credits"></ul></details>
   <span><a href="https://stevecunningham.org">Home</a> · <a href="https://hiking.stevecunningham.org">Hiking</a> · <a href="https://table.stevecunningham.org">Table</a> · <a href="https://liverpool.stevecunningham.org">Liverpool</a></span>
 </div></footer>
 
@@ -361,45 +422,50 @@ fetch('news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).th
 
 // places
 const PLACES=[
- {n:'Berca mud volcanoes',ro:'Vulcanii Noroioși',d:'about 1 hr',c:'#6b6f7a',t:'Grey, moon-like hills where cold mud bubbles up through small cones. Go on a dry day and wear old shoes.',q:'Vulcanii Noroiosi Berca'},
- {n:'Lake Siriu & the Buzău valley',ro:'Lacul Siriu',d:'about 1¾ hrs',c:'#1c7c54',t:'A long reservoir in the mountains on the scenic DN10 towards Brașov. Viewpoints, fish restaurants, and walks up to Lacul Vulturilor.',q:'Lacul Siriu'},
- {n:'Therme București',ro:'Balotești, Ilfov',d:'about 1¾ hrs',c:'#0aa3a3',t:'A huge glass spa just north of Bucharest. Thermal pools, saunas, slides and palm trees, at about 30°C all year. Book a timed ticket online.',q:'Therme Bucuresti'},
- {n:'Bucharest',ro:'București',d:'about 1¾ hrs',c:'#002B7F',t:'The Old Town, the vast Palace of Parliament, Herăstrău Park and the Village Museum. The Christmas market fills Piața Constituției in December.',q:'Bucuresti Centrul Vechi'},
- {n:'Brașov',ro:'Brașov',d:'about 2¾ hrs',c:'#CE1126',t:'A Saxon old town under the Tâmpa hill and its Hollywood-style sign. See the Black Church and Piața Sfatului, and take the cable car for the view.',q:'Piata Sfatului Brasov'},
- {n:'Bran Castle',ro:'Castelul Bran',d:'about 3½ hrs',c:'#7a3e1d',t:'The clifftop castle sold as "Dracula\'s castle". Pair it with Râșnov fortress nearby and go early to beat the coaches.',q:'Castelul Bran'},
- {n:'Sinaia & Peleș Castle',ro:'Castelul Peleș',d:'about 3 hrs',c:'#8a6d1f',t:'A fairy-tale royal palace in the Prahova valley. Take the gondola from Sinaia up into the Bucegi mountains.',q:'Castelul Peles Sinaia'},
- {n:'The Black Sea coast',ro:'Litoralul',d:'about 3 hrs',c:'#0077b6',t:'Constanța\'s old town and casino, Mamaia\'s beach strip, and the bohemian end at 2 Mai and Vama Veche. The season runs from June to early September.',q:'Mamaia'},
- {n:'Danube Delta',ro:'Delta Dunării',d:'about 3 hrs to Tulcea',c:'#2a9d8f',t:'Reedbeds, pelicans and fishing villages reached only by boat. Base yourself in Tulcea or stay a night or two in Sulina, Crișan or Mila 23.',q:'Tulcea'},
- {n:'Sibiu',ro:'Sibiu',d:'about 5 hrs',c:'#b5651d',t:'Pastel squares, rooftop "eyes" and the Bridge of Lies. The base for the Transfăgărășan road, which is open roughly July to October.',q:'Piata Mare Sibiu'},
- {n:'Sighișoara',ro:'Sighișoara',d:'about 4½ hrs',c:'#9b2226',t:'A lived-in medieval citadel with a clock tower, covered stairs and Vlad Țepeș\'s birthplace. Saxon fortified churches like Biertan are close by.',q:'Cetatea Sighisoara'},
+ {i:'berca',n:'Berca mud volcanoes',ro:'Vulcanii Noroioși',d:'about 1 hr',c:'#6b6f7a',t:'Grey, moon-like hills where cold mud bubbles up through small cones. Go on a dry day and wear old shoes.',q:'Vulcanii Noroiosi Berca'},
+ {i:'siriu',n:'Lake Siriu & the Buzău valley',ro:'Lacul Siriu',d:'about 1¾ hrs',c:'#1c7c54',t:'A long reservoir in the mountains on the scenic DN10 towards Brașov. Viewpoints, fish restaurants, and walks up to Lacul Vulturilor.',q:'Lacul Siriu'},
+ {i:'therme',n:'Therme București',ro:'Balotești, Ilfov',d:'about 1¾ hrs',c:'#0aa3a3',t:'A huge glass spa just north of Bucharest. Thermal pools, saunas, slides and palm trees, at about 30°C all year. Book a timed ticket online.',q:'Therme Bucuresti'},
+ {i:'bucharest',n:'Bucharest',ro:'București',d:'about 1¾ hrs',c:'#002B7F',t:'The Old Town, the vast Palace of Parliament, Herăstrău Park and the Village Museum. The Christmas market fills Piața Constituției in December.',q:'Bucuresti Centrul Vechi'},
+ {i:'brasov',n:'Brașov',ro:'Brașov',d:'about 2¾ hrs',c:'#CE1126',t:'A Saxon old town under the Tâmpa hill and its Hollywood-style sign. See the Black Church and Piața Sfatului, and take the cable car for the view.',q:'Piata Sfatului Brasov'},
+ {i:'bran',n:'Bran Castle',ro:'Castelul Bran',d:'about 3½ hrs',c:'#7a3e1d',t:'The clifftop castle sold as "Dracula\'s castle". Pair it with Râșnov fortress nearby and go early to beat the coaches.',q:'Castelul Bran'},
+ {i:'peles',n:'Sinaia & Peleș Castle',ro:'Castelul Peleș',d:'about 3 hrs',c:'#8a6d1f',t:'A fairy-tale royal palace in the Prahova valley. Take the gondola from Sinaia up into the Bucegi mountains.',q:'Castelul Peles Sinaia'},
+ {i:'blacksea',n:'The Black Sea coast',ro:'Litoralul',d:'about 3 hrs',c:'#0077b6',t:'Constanța\'s old town and casino, Mamaia\'s beach strip, and the bohemian end at 2 Mai and Vama Veche. The season runs from June to early September.',q:'Mamaia'},
+ {i:'delta',n:'Danube Delta',ro:'Delta Dunării',d:'about 3 hrs to Tulcea',c:'#2a9d8f',t:'Reedbeds, pelicans and fishing villages reached only by boat. Base yourself in Tulcea or stay a night or two in Sulina, Crișan or Mila 23.',q:'Tulcea'},
+ {i:'sibiu',n:'Sibiu',ro:'Sibiu',d:'about 5 hrs',c:'#b5651d',t:'Pastel squares, rooftop "eyes" and the Bridge of Lies. The base for the Transfăgărășan road, which is open roughly July to October.',q:'Piata Mare Sibiu'},
+ {i:'sighisoara',n:'Sighișoara',ro:'Sighișoara',d:'about 4½ hrs',c:'#9b2226',t:'A lived-in medieval citadel with a clock tower, covered stairs and Vlad Țepeș\'s birthplace. Saxon fortified churches like Biertan are close by.',q:'Cetatea Sighisoara'},
 ];
-$('#placeGrid').innerHTML=PLACES.map(p=>`<article class="card place" style="--c:${p.c}"><span class="tag">${esc(p.ro)}</span><h3>${esc(p.n)}</h3><span class="drive">🚗 ${esc(p.d)}</span><p>${esc(p.t)}</p><a class="go" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent('Tăbărăști, Buzău')}&destination=${encodeURIComponent(p.q)}" target="_blank" rel="noopener">Directions →</a></article>`).join('');
+$('#placeGrid').innerHTML=PLACES.map(p=>`<article class="card place ph" style="--c:${p.c}"><div class="pic"><img src="img/${p.i}.jpg" alt="${esc(p.n)}" loading="lazy" onerror="this.parentNode.remove()"></div><div class="body"><span class="tag">${esc(p.ro)}</span><h3>${esc(p.n)}</h3><span class="drive">🚗 ${esc(p.d)}</span><p>${esc(p.t)}</p><a class="go" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent('Tăbărăști, Buzău')}&destination=${encodeURIComponent(p.q)}" target="_blank" rel="noopener">Directions →</a></div></article>`).join('');
+const GAL=[['hike-buzau','Lacul Vulturilor, Buzău Mountains'],['siriu','Lake Siriu'],['berca','Berca mud volcanoes'],['brasov','Piața Sfatului, Brașov'],['peles','Peleș Castle, Sinaia'],['hike-bucegi','The Sphinx, Bucegi'],['sighisoara','Sighișoara clock tower'],['bran','Bran Castle'],['sibiu','Piața Mare, Sibiu'],['blacksea','Mamaia, Black Sea'],['hike-fagaras','Moldoveanu, Făgăraș'],['bucharest','Palace of the Parliament, Bucharest']];
+$('#gallery').innerHTML=GAL.map(([k,c])=>`<figure><img src="img/${k}.jpg" alt="${esc(c)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>${esc(c)}</figcaption></figure>`).join('');
 
 // hiking
 const HIKES=[
- {n:'Buzău Mountains',p:'Penteleu 1,772 m',l:'Easy–moderate',d:'Closest to home, about 1½–2 hrs',t:'Quiet grassy ridges and beech forest. The Siriu side has the walk to Lacul Vulturilor, the Lake of Eagles, a small lake high on the ridge.'},
- {n:'Ciucaș',p:'Vârful Ciucaș 1,954 m',l:'Moderate',d:'about 2½ hrs',t:'Weird conglomerate towers like Tigăile Mari, big views and a mountain hut (Cabana Ciucaș). A good first "proper" Carpathian day.'},
- {n:'Bucegi',p:'Vârful Omu 2,505 m',l:'Moderate–hard',d:'about 3 hrs',t:'A high plateau with the Babele rocks and the Sphinx. Ride the cable car from Bușteni or Sinaia, or climb the valleys from below.'},
- {n:'Piatra Craiului',p:'La Om 2,238 m',l:'Hard, exposed',d:'about 3¼ hrs',t:'A narrow limestone ridge above Zărnești, one of Romania\'s finest walks. Some sections have chains. Only go in good, dry weather.'},
- {n:'Făgăraș',p:'Moldoveanu 2,544 m',l:'Hard, multi-day',d:'about 5 hrs',t:'Romania\'s highest summits on a long alpine ridge. Drive up to Bâlea Lac on the Transfăgărășan in summer for a high start.'},
- {n:'Postăvarul, Brașov',p:'Postăvarul 1,799 m',l:'Easy–moderate',d:'about 2¾ hrs',t:'Walk up from Poiana Brașov through forest for a big view over the city. Or start with Tâmpa, right in Brașov itself.'},
+ {i:'hike-buzau',n:'Buzău Mountains',p:'Penteleu 1,772 m',l:'Easy–moderate',d:'Closest to home, about 1½–2 hrs',t:'Quiet grassy ridges and beech forest. The Siriu side has the walk to Lacul Vulturilor, the Lake of Eagles, a small lake high on the ridge.'},
+ {i:'hike-ciucas',n:'Ciucaș',p:'Vârful Ciucaș 1,954 m',l:'Moderate',d:'about 2½ hrs',t:'Weird conglomerate towers like Tigăile Mari, big views and a mountain hut (Cabana Ciucaș). A good first "proper" Carpathian day.'},
+ {i:'hike-bucegi',n:'Bucegi',p:'Vârful Omu 2,505 m',l:'Moderate–hard',d:'about 3 hrs',t:'A high plateau with the Babele rocks and the Sphinx. Ride the cable car from Bușteni or Sinaia, or climb the valleys from below.'},
+ {i:'hike-piatra',n:'Piatra Craiului',p:'La Om 2,238 m',l:'Hard, exposed',d:'about 3¼ hrs',t:'A narrow limestone ridge above Zărnești, one of Romania\'s finest walks. Some sections have chains. Only go in good, dry weather.'},
+ {i:'hike-fagaras',n:'Făgăraș',p:'Moldoveanu 2,544 m',l:'Hard, multi-day',d:'about 5 hrs',t:'Romania\'s highest summits on a long alpine ridge. Drive up to Bâlea Lac on the Transfăgărășan in summer for a high start.'},
+ {i:'hike-postavarul',n:'Postăvarul, Brașov',p:'Postăvarul 1,799 m',l:'Easy–moderate',d:'about 2¾ hrs',t:'Walk up from Poiana Brașov through forest for a big view over the city. Or start with Tâmpa, right in Brașov itself.'},
 ];
-$('#hikeGrid').innerHTML=HIKES.map(h=>`<article class="card hike"><span class="tag">${esc(h.d)}</span><h3>${esc(h.n)}</h3><span class="peak">${esc(h.p)}</span><span><span class="lvl">${esc(h.l)}</span></span><p>${esc(h.t)}</p></article>`).join('');
+$('#hikeGrid').innerHTML=HIKES.map(h=>`<article class="card hike ph"><div class="pic"><img src="img/${h.i}.jpg" alt="${esc(h.n)}" loading="lazy" onerror="this.parentNode.remove()"></div><div class="body"><span class="tag">${esc(h.d)}</span><h3>${esc(h.n)}</h3><span class="peak">${esc(h.p)}</span><span><span class="lvl">${esc(h.l)}</span></span><p>${esc(h.t)}</p></div></article>`).join('');
 
 // food
+const TABLE='https://table.stevecunningham.org/#';
 const FOOD=[
- {n:'Sarmale',e:'Cabbage rolls',c:'#CE1126',t:'Pickled cabbage leaves stuffed with pork and rice, slow-cooked and served with mămăligă and soured cream. Christmas on a plate.'},
- {n:'Mici',e:'Grilled skinless sausages',c:'#C8102E',t:'Garlicky minced-meat rolls straight off the grill, with mustard, bread and a cold beer. Every barbecue and every fair has them.'},
- {n:'Ciorbă de burtă',e:'Tripe soup',c:'#FCD116',t:'Sour, creamy and garlicky. Add vinegar, chilli and smântână to taste. Romanians swear by it for hangovers.'},
- {n:'Ciorbă de perișoare',e:'Meatball soup',c:'#FCD116',t:'A sour broth soured with borș and full of little meatballs. Most restaurants serve some kind of ciorbă every day.'},
- {n:'Mămăligă',e:'Polenta',c:'#FCD116',t:'Cornmeal porridge served soft or set and sliced. It goes with almost everything, and with brânză and smântână it\'s a meal in itself.'},
- {n:'Covrigi de Buzău',e:'Buzău pretzels',c:'#002B7F',t:'Buzău\'s claim to fame: chewy, ring-shaped pretzels sprinkled with salt or seeds. Buy them warm and buy a bag.'},
- {n:'Zacuscă',e:'Roasted vegetable spread',c:'#002B7F',t:'Roast aubergine, peppers and onion cooked down into a rich spread. Families make jars of it every autumn. Eat it on fresh bread.'},
- {n:'Papanași',e:'Doughnuts with cream & jam',c:'#012169',t:'Fried cheese doughnuts topped with soured cream and sour-cherry or blueberry jam. Easily big enough to share.'},
- {n:'Cozonac',e:'Sweet bread',c:'#012169',t:'A rich, plaited loaf swirled with walnut or cocoa filling, baked for Christmas and Easter.'},
- {n:'Plăcintă',e:'Filled pastry',c:'#C8102E',t:'Flaky pies with cheese, apple or pumpkin. Buy them from bakeries and roadside stalls.'},
+ {n:'Sarmale',e:'Cabbage rolls',c:'#CE1126',i:'dish-sarmale',r:'sarmale',t:'Pickled cabbage leaves stuffed with pork and rice, slow-cooked and served with mămăligă and soured cream. Christmas on a plate.'},
+ {n:'Mici',e:'Grilled skinless sausages',c:'#C8102E',i:'dish-mici',r:'mici',t:'Garlicky minced-meat rolls straight off the grill, with mustard, bread and a cold beer. Every barbecue and every fair has them.'},
+ {n:'Ciorbă de burtă',e:'Tripe soup',c:'#FCD116',i:'food-burta',r:'ciorba-de-burta',t:'Sour, creamy and garlicky. Add vinegar, chilli and smântână to taste. Romanians swear by it for hangovers.'},
+ {n:'Ciorbă de perișoare',e:'Meatball soup',c:'#FCD116',i:'dish-ciorba-perisoare',r:'ciorba-de-perisoare',t:'A broth soured with borș and full of little meatballs. Most restaurants serve some kind of ciorbă every day.'},
+ {n:'Ciorbă de fasole',e:'Bean soup with smoked meat',c:'#FCD116',i:'dish-ciorba-fasole',r:'ciorba-de-fasole',t:'White beans and smoked pork in a thick, comforting soup, often served in a bread bowl with raw onion on the side.'},
+ {n:'Ardei umpluți',e:'Stuffed peppers',c:'#CE1126',i:'dish-ardei-umpluti',r:'ardei-umpluti',t:'Peppers stuffed with pork, rice and dill, baked in tomato sauce and topped with soured cream.'},
+ {n:'Mămăligă',e:'Polenta',c:'#FCD116',i:'food-mamaliga',r:'mamaliga',t:'Cornmeal porridge served soft or set and sliced. It goes with almost everything, and with brânză and smântână it\'s a meal in itself.'},
+ {n:'Covrigi de Buzău',e:'Buzău pretzels',c:'#002B7F',i:'food-covrigi',r:'covrigi',t:'Buzău\'s claim to fame: chewy, ring-shaped pretzels sprinkled with salt or seeds. Buy them warm and buy a bag.'},
+ {n:'Zacuscă',e:'Roasted vegetable spread',c:'#002B7F',i:'food-zacusca',r:'zacusca',t:'Roast aubergine, peppers and onion cooked down into a rich spread. Families make jars of it every autumn. Eat it on fresh bread.'},
+ {n:'Papanași',e:'Doughnuts with cream & jam',c:'#012169',i:'food-papanasi',r:'papanasi',t:'Fried cheese doughnuts topped with soured cream and sour-cherry or blueberry jam. Easily big enough to share.'},
+ {n:'Cozonac',e:'Sweet bread',c:'#012169',i:'food-cozonac',r:'cozonac',t:'A rich, plaited loaf swirled with walnut or cocoa filling, baked for Christmas and Easter.'},
+ {n:'Plăcintă',e:'Filled pastry',c:'#C8102E',i:'food-placinta',r:'placinta',t:'Flaky pies with cheese, apple or pumpkin. Buy them from bakeries and roadside stalls.'},
 ];
-$('#foodGrid').innerHTML=FOOD.map(f=>`<article class="dish" style="--c:${f.c}"><h3>${esc(f.n)}</h3><div class="en">${esc(f.e)}</div><p>${esc(f.t)}</p></article>`).join('');
+$('#foodGrid').innerHTML=FOOD.map(f=>`<article class="dish" style="--c:${f.c}"><div class="pic"><img src="img/${f.i}.jpg" alt="${esc(f.n)}" loading="lazy" onerror="this.parentNode.remove()"></div><div class="body"><h3>${esc(f.n)}</h3><div class="en">${esc(f.e)}</div><p>${esc(f.t)}</p><a class="rec" href="${TABLE}${f.r}">Recipe on The Grand Family Table →</a></div></article>`).join('');
 
 // flights
 let from='MAN',to='OTP';
@@ -425,12 +491,35 @@ for(const id of ['dOut','dIn','pax','trip'])$('#'+id).addEventListener('input',f
 $('#flForm').addEventListener('submit',e=>e.preventDefault());
 flLinks();
 
-// currency
+// exchange rates: official BNR rates from rates.json (built every 3 hours), falling back to the ECB rate
 let rate=null;
 const conv=src=>{if(!rate)return;if(src==='g'){const v=parseFloat($('#gbp').value);$('#ron').value=isNaN(v)?'':(v*rate).toFixed(2)}else{const v=parseFloat($('#ron').value);$('#gbp').value=isNaN(v)?'':(v/rate).toFixed(2)}};
 $('#gbp').addEventListener('input',()=>conv('g'));$('#ron').addEventListener('input',()=>conv('r'));
-fetch('https://api.frankfurter.app/latest?from=GBP&to=RON').then(r=>r.json()).then(j=>{rate=j.rates.RON;conv('g');$('#fxNote').textContent=`£1 = ${rate.toFixed(4)} lei · European Central Bank rate for ${new Date(j.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}. Card and exchange rates will be a little worse.`})
- .catch(()=>{$('#fxNote').textContent='The rate couldn\'t load. Try again later.'});
+const quick=()=>{$('#quick').innerHTML=[10,50,100,500].map(g=>`<span>£${g} = ${(g*rate).toFixed(0)} lei</span>`).join('')+[50,100,500].map(l=>`<span>${l} lei = £${(l/rate).toFixed(2)}</span>`).join('')};
+const NAMES={GBP:'British pound',EUR:'Euro',USD:'US dollar',CHF:'Swiss franc',HUF:'Hungarian forint',MDL:'Moldovan leu'};
+const dfmt=d=>new Date(d+'T12:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short'});
+function showRates(j){
+  const h=j.history||[];
+  $('#rates').innerHTML=['GBP','EUR','USD'].map(c=>{const v=j.rates[c];if(!v)return '';
+    const ser=h.map(x=>x[c]).filter(Boolean);let chg='',bars='';
+    if(ser.length>1){const d=v-ser[0],pc=d/ser[0]*100;chg=`${d>=0?'▲':'▼'} ${Math.abs(d).toFixed(4)} lei (${Math.abs(pc).toFixed(2)}%) over ${ser.length} working days`;
+      const mn=Math.min(...ser),mx=Math.max(...ser);bars=`<div class="spark" aria-hidden="true">${ser.map(x=>`<i style="height:${mx>mn?15+85*(x-mn)/(mx-mn):50}%"></i>`).join('')}</div>`}
+    return `<div class="rate"><span class="cur">${c}</span><div><div class="name">1 ${NAMES[c]}</div>${bars}</div><span class="v">${v.toFixed(4)} lei</span>${chg?`<span class="chg">${chg}</span>`:''}</div>`}).join('');
+  $('#otherRates').innerHTML=Object.entries(j.rates).filter(([c,v])=>v&&!['GBP','EUR','USD'].includes(c)).map(([c,v])=>`<span>1 ${c} = ${v.toFixed(4)} lei</span>`).join('');
+  $('#rateKicker').textContent=`Official National Bank of Romania (BNR) reference rates for ${dfmt(j.date)}. They're published each working day around 1pm Romanian time. Banks and card providers add their own margin.`;
+  rate=j.rates.GBP;conv('g');quick();
+  $('#fxNote').textContent=`£1 = ${rate.toFixed(4)} lei (BNR, ${dfmt(j.date)}). Your card or the exchange kiosk will give a little less.`;
+}
+fetch('rates.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(showRates).catch(()=>
+  fetch('https://api.frankfurter.dev/v1/latest?base=GBP&symbols=RON').then(r=>r.json()).then(g=>
+    fetch('https://api.frankfurter.dev/v1/latest?base=RON').then(r=>r.json()).then(all=>{
+      const inv=c=>all.rates[c]?1/all.rates[c]:null;
+      showRates({date:g.date,rates:{GBP:g.rates.RON,EUR:inv('EUR'),USD:inv('USD'),CHF:inv('CHF'),HUF:inv('HUF')}});
+      $('#rateKicker').textContent='European Central Bank reference rates (the Romanian central bank rates are unavailable right now).'}))
+  .catch(()=>{$('#fxNote').textContent='Rates couldn\'t load. Try again later.';$('#rates').innerHTML=''}));
+
+// photo credits
+fetch('img/credits.json').then(r=>r.json()).then(c=>{$('#credits').innerHTML=Object.entries(c).map(([k,v])=>`<li><a href="${esc(/^https:\/\//.test(v.page)?v.page:'#')}" target="_blank" rel="noopener">${esc(v.file.replace(/\.[a-z]+$/i,''))}</a> by ${esc(v.artist)}, ${esc(v.license)}</li>`).join('')+'<li>Dish photos from The Grand Family Table</li>'}).catch(()=>{});
 
 // phrases
 const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();

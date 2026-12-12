@@ -7,20 +7,12 @@
   ]
  },
  {
-  "key": "baragan",
-  "titles": [
-   "en:Bărăgan Plain",
-   "ro:Câmpia Bărăganului"
-  ],
-  "search": "Bărăgan field sunflowers"
- },
- {
   "key": "berca",
   "titles": [
    "en:Berca Mud Volcanoes",
    "ro:Vulcanii Noroioși"
   ],
-  "search": "Vulcanii Noroioși Pâclele Mari"
+  "file": "RO BZ Vulcanii Noroioși de la Pâclele Mici.JPG"
  },
  {
   "key": "siriu",
@@ -57,7 +49,7 @@
   "titles": [
    "en:Bran Castle"
   ],
-  "search": "Bran Castle exterior"
+  "file": "Bran Castle TB1.jpg"
  },
  {
   "key": "peles",
@@ -78,7 +70,7 @@
   "titles": [
    "en:Danube Delta"
   ],
-  "search": "Danube Delta boat reeds"
+  "file": "White pelicans (Pelecanus onocrotalus) Danube delta.jpg"
  },
  {
   "key": "sibiu",
