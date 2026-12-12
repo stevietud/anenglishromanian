@@ -33,6 +33,8 @@ jobs:
           t=$(printf '%s' "$CF_TOKEN" | sed 's/^[[:space:]]*[Bb]earer[[:space:]]*//' | tr -d '[:space:]"')
           echo "::add-mask::$t"
           echo "CFT=$t" >> "$GITHUB_ENV"
+          echo "Token check: ${#t} characters (Cloudflare API tokens are usually 40), other chars: '$(printf '%s' "$t" | tr -d 'A-Za-z0-9_-' | head -c 5 | sed 's/./?/g')'"
+          curl -s -H "Authorization: Bearer $t" https://api.cloudflare.com/client/v4/user/tokens/verify | python3 -c 'import sys,json;j=json.load(sys.stdin);print("Verify:",j.get("success"),[e.get("message") for e in j.get("errors",[])],(j.get("result") or {}).get("status"))'
 
       - uses: actions/checkout@v4
         if: env.CF_TOKEN != ''
