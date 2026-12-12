@@ -198,5 +198,13 @@
   "license": "CC BY-SA 3.0",
   "file": "Mamaliga.jpg",
   "sig": "[null, null, [\"en:Mămăligă\", \"ro:Mămăligă\"]]"
+ },
+ "table-parma": {
+  "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Chicken_Parmigiana%2C_Bar_Apothecary%2C_2026_%2801%29.jpg/1920px-Chicken_Parmigiana%2C_Bar_Apothecary%2C_2026_%2801%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+  "page": "https://commons.wikimedia.org/wiki/File:Chicken_Parmigiana,_Bar_Apothecary,_2026_(01).jpg",
+  "artist": "Bahnfrend",
+  "license": "CC BY-SA 4.0",
+  "file": "Chicken Parmigiana, Bar Apothecary, 2026 (01).jpg",
+  "sig": "[\"Chicken Parmigiana, Bar Apothecary, 2026 (01).jpg\", null, []]"
  }
 }
