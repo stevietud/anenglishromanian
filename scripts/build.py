@@ -1,0 +1,112 @@
+"""Build the An English Romanian site into dist/.
+
+- Copies the static files.
+- Generates a Romanian MP3 for every phrase in phrases.json (Microsoft Edge neural voice via edge-tts),
+  reusing files already in audio-cache/ so only new phrases are spoken.
+- Pulls local (Buzău) and national news headlines into news.json.
+
+Every step is best-effort: if a feed or the voice service fails, the site still deploys
+and the page falls back (browser voice for audio, "no headlines" for news).
+"""
+import asyncio, datetime as dt, json, os, re, shutil, sys, unicodedata
+from email.utils import parsedate_to_datetime
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIST = os.path.join(ROOT, "dist")
+CACHE = os.path.join(ROOT, "audio-cache")
+VOICE = "ro-RO-AlinaNeural"
+
+FEEDS = {
+    "local": [
+        ("https://news.google.com/rss/search?q=Buz%C4%83u+when:7d&hl=ro&gl=RO&ceid=RO:ro", "ro"),
+    ],
+    "national": [
+        ("https://news.google.com/rss/search?q=Romania+when:3d&hl=en-GB&gl=GB&ceid=GB:en", "en"),
+        ("https://news.google.com/rss?hl=ro&gl=RO&ceid=RO:ro", "ro"),
+    ],
+}
+
+
+def slug(text):
+    t = unicodedata.normalize("NFD", text.lower())
+    t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:60]
+
+
+def copy_static():
+    if os.path.exists(DIST):
+        shutil.rmtree(DIST)
+    os.makedirs(os.path.join(DIST, "audio"))
+    for f in ("index.html", "phrases.json", "favicon.svg"):
+        if os.path.exists(os.path.join(ROOT, f)):
+            shutil.copy(os.path.join(ROOT, f), DIST)
+
+
+async def make_audio():
+    try:
+        import edge_tts
+    except ImportError:
+        print("edge-tts not installed; skipping audio")
+        return 0
+    os.makedirs(CACHE, exist_ok=True)
+    phrases = json.load(open(os.path.join(ROOT, "phrases.json"), encoding="utf-8"))
+    made = 0
+    for p in phrases:
+        name = slug(p["ro"]) + ".mp3"
+        cached = os.path.join(CACHE, name)
+        if not os.path.exists(cached) or os.path.getsize(cached) < 500:
+            try:
+                await edge_tts.Communicate(p["ro"], VOICE, rate="-10%").save(cached)
+                made += 1
+            except Exception as e:  # keep going; page falls back to the browser voice
+                print("audio failed:", p["ro"], e)
+                continue
+        shutil.copy(cached, os.path.join(DIST, "audio", name))
+    print(f"audio: {made} new, {len(os.listdir(os.path.join(DIST, 'audio')))} total")
+    return made
+
+
+def fetch_news():
+    try:
+        import feedparser
+    except ImportError:
+        print("feedparser not installed; skipping news")
+        return
+    out = {"updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"), "local": [], "national": []}
+    for section, feeds in FEEDS.items():
+        seen = set()
+        for url, lang in feeds:
+            try:
+                d = feedparser.parse(url, agent="Mozilla/5.0 (AnEnglishRomanian news reader)")
+            except Exception as e:
+                print("feed failed:", url, e)
+                continue
+            for e in d.entries[:25]:
+                title = (e.get("title") or "").strip()
+                source = (e.get("source") or {}).get("title", "")
+                if source and title.endswith(" - " + source):
+                    title = title[: -len(source) - 3]
+                key = title.lower()[:80]
+                if not title or key in seen:
+                    continue
+                seen.add(key)
+                try:
+                    when = parsedate_to_datetime(e.get("published")).astimezone(dt.timezone.utc).isoformat(timespec="minutes")
+                except Exception:
+                    when = None
+                link = e.get("link", "")
+                if not link.startswith("https://"):
+                    continue
+                out[section].append({"title": title, "source": source, "link": link, "when": when, "lang": lang})
+        out[section].sort(key=lambda x: x["when"] or "", reverse=True)
+        out[section] = out[section][:20]
+    json.dump(out, open(os.path.join(DIST, "news.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    print(f"news: {len(out['local'])} local, {len(out['national'])} national")
+
+
+if __name__ == "__main__":
+    copy_static()
+    if "--no-audio" not in sys.argv:
+        asyncio.run(make_audio())
+    if "--no-news" not in sys.argv:
+        fetch_news()

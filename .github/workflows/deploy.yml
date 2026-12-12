@@ -1,0 +1,86 @@
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 */3 * * *" # refresh the news every 3 hours
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-pages
+  cancel-in-progress: true
+
+env:
+  ACCOUNT_ID: 97267374712e21c8af06a11bbf81b66f
+  PROJECT: anenglishromanian
+  DOMAIN: romanian.stevecunningham.org
+  ZONE: stevecunningham.org
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - name: Check for Cloudflare token
+        if: env.CF_TOKEN == ''
+        run: echo "::warning::CLOUDFLARE_API_TOKEN secret is not set, so nothing was deployed."
+
+      - uses: actions/checkout@v4
+        if: env.CF_TOKEN != ''
+
+      - uses: actions/setup-python@v5
+        if: env.CF_TOKEN != ''
+        with:
+          python-version: "3.12"
+
+      - name: Restore phrase audio
+        if: env.CF_TOKEN != ''
+        uses: actions/cache@v4
+        with:
+          path: audio-cache
+          key: audio-${{ hashFiles('phrases.json') }}
+          restore-keys: audio-
+
+      - name: Build site (news + audio)
+        if: env.CF_TOKEN != ''
+        run: |
+          pip install --quiet feedparser edge-tts
+          python scripts/build.py
+
+      - name: Create Pages project if missing
+        if: env.CF_TOKEN != ''
+        run: |
+          api="https://api.cloudflare.com/client/v4/accounts/$ACCOUNT_ID/pages/projects"
+          code=$(curl -s -o /dev/null -w '%{http_code}' -H "Authorization: Bearer $CF_TOKEN" "$api/$PROJECT")
+          if [ "$code" != "200" ]; then
+            curl -s -X POST -H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json" \
+              "$api" --data "{\"name\":\"$PROJECT\",\"production_branch\":\"main\"}" | head -c 400; echo
+          fi
+
+      - name: Deploy
+        if: env.CF_TOKEN != ''
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ env.ACCOUNT_ID }}
+          command: pages deploy dist --project-name=${{ env.PROJECT }} --branch=main --commit-dirty=true
+
+      - name: Connect custom domain (first run only)
+        if: env.CF_TOKEN != '' && github.event_name != 'schedule'
+        continue-on-error: true
+        run: |
+          H=(-H "Authorization: Bearer $CF_TOKEN" -H "Content-Type: application/json")
+          api="https://api.cloudflare.com/client/v4"
+          curl -s -X POST "${H[@]}" "$api/accounts/$ACCOUNT_ID/pages/projects/$PROJECT/domains" --data "{\"name\":\"$DOMAIN\"}" | head -c 300; echo
+          zone=$(curl -s "${H[@]}" "$api/zones?name=$ZONE" | python3 -c 'import sys,json;r=json.load(sys.stdin)["result"];print(r[0]["id"] if r else "")')
+          if [ -n "$zone" ]; then
+            exists=$(curl -s "${H[@]}" "$api/zones/$zone/dns_records?name=$DOMAIN" | python3 -c 'import sys,json;print(len(json.load(sys.stdin)["result"]))')
+            if [ "$exists" = "0" ]; then
+              curl -s -X POST "${H[@]}" "$api/zones/$zone/dns_records" \
+                --data "{\"type\":\"CNAME\",\"name\":\"$DOMAIN\",\"content\":\"$PROJECT.pages.dev\",\"proxied\":true}" | head -c 300; echo
+            fi
+          else
+            echo "::warning::Token can't see the $ZONE zone. Add a CNAME $DOMAIN -> $PROJECT.pages.dev in Cloudflare DNS."
+          fi

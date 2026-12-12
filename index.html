@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>An English Romanian</title>
+<meta name="description" content="Life between England and Romania from Tăbărăști, near Buzău: local weather and news, places to visit, hiking, Romanian food, flights from Manchester, Leeds and Birmingham, and everyday phrases with audio.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--blue:#002B7F;--navy:#012169;--yellow:#FCD116;--red:#CE1126;--uk:#C8102E;--bg:light-dark(#ffffff,#07112b);--soft:light-dark(#f2f5fb,#0d1c40);--card:light-dark(#ffffff,#10224d);--ink:light-dark(#0b1533,#eef2fb);--mute:light-dark(#4f5b78,#a8b4d1);--line:light-dark(#dbe2f0,#22356a);--link:light-dark(#0039a6,#ffe066)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,5vw,44px);font-weight:800}
+h3{font-size:20px;font-weight:800}
+a{color:var(--link)}
+button,input,select{font:inherit;color:inherit}
+button,.btn{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+input,select{font-size:16px;min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 12px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 18px}
+.sec{padding:56px 0}
+.sec.alt{background:var(--soft)}
+.kicker{font-weight:600;color:var(--mute);margin:8px 0 22px;max-width:70ch}
+.small{font-size:13px;color:var(--mute)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card p{margin:0}
+.tag{font-size:13px;font-weight:600;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--blue);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center;padding-top:44px;padding-bottom:44px}
+.hero h1{font-size:clamp(44px,8.5vw,92px);font-weight:800;letter-spacing:-1px}
+.hero h1 .y{color:var(--yellow)}
+.hero p{font-size:18px;color:#d9e2ff;max-width:52ch;margin:16px 0 22px}
+.clocks{display:flex;flex-wrap:wrap;gap:10px}
+.clock{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 14px;min-width:150px}
+.clock b{font-family:Archivo;font-size:30px;display:block;line-height:1.1}
+.clock span{font-size:13px;color:#c5d1f5}
+.flag{width:100%;aspect-ratio:4/3;border-radius:22px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);transform:rotate(-3deg)}
+.flag svg{display:block;width:100%;height:100%}
+.stripe{height:10px;background:linear-gradient(90deg,var(--blue) 0 33.3%,var(--yellow) 33.3% 66.6%,var(--red) 66.6%)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.flag{max-width:340px;aspect-ratio:16/10;transform:rotate(-2deg)}}
+nav.top{position:sticky;top:0;z-index:10;background:var(--navy);border-bottom:3px solid var(--yellow)}
+nav.top .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.top a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:14px 12px;flex:none;white-space:nowrap}
+nav.top a:hover{color:var(--yellow)}
+</style>
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>An English<br><span class="y">Romanian</span></h1>
+      <p>Life between England and Romania, from our home in Tăbărăști, a village just outside Buzău. Weather, news, days out, hills to climb, food to eat, flights home, and the words to get by.</p>
+      <div class="clocks" aria-live="off">
+        <div class="clock"><b id="tRO">--:--</b><span>Tăbărăști, Romania</span></div>
+        <div class="clock"><b id="tUK">--:--</b><span>England · 2 hours behind</span></div>
+      </div>
+    </div>
+    <div class="flag" role="img" aria-label="Union Jack and Romanian tricolour joined together">
+      <svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice">
+        <defs><clipPath id="ukc"><polygon points="0,0 120,0 0,90"/></clipPath><clipPath id="jk"><rect width="120" height="90"/></clipPath></defs>
+        <rect width="40" height="90" fill="#002B7F"/><rect x="40" width="40" height="90" fill="#FCD116"/><rect x="80" width="40" height="90" fill="#CE1126"/>
+        <g clip-path="url(#ukc)">
+          <rect width="120" height="90" fill="#012169"/>
+          <path d="M0,0 120,90M120,0 0,90" stroke="#fff" stroke-width="18"/>
+          <path d="M0,0 120,90M120,0 0,90" stroke="#C8102E" stroke-width="6"/>
+          <path d="M60,0v90M0,45h120" stroke="#fff" stroke-width="30"/>
+          <path d="M60,0v90M0,45h120" stroke="#C8102E" stroke-width="18"/>
+        </g>
+        <line x1="120" y1="0" x2="0" y2="90" stroke="#fff" stroke-width="2.5"/>
+      </svg>
+    </div>
+  </div>
+  <div class="stripe"></div>
+</header>
+<nav class="top" aria-label="Sections"><div class="wrap">
+  <a href="#home">Tăbărăști</a><a href="#weather">Weather</a><a href="#news">News</a><a href="#places">Places</a><a href="#hiking">Hiking</a><a href="#food">Food</a><a href="#flights">Flights</a><a href="#phrases">Phrases</a>
+</div></nav>
+
+<style>
+.home{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fact{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--yellow);border-radius:12px;padding:12px 14px}
+.fact b{font-family:Archivo;font-size:24px;display:block}
+.fact:nth-child(2){border-left-color:var(--red)}.fact:nth-child(3){border-left-color:var(--blue)}.fact:nth-child(4){border-left-color:var(--uk)}
+.home p{margin:0 0 12px}
+@media(max-width:760px){.home{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="home">
+  <div class="wrap home">
+    <div>
+      <h2>Home is Tăbărăști</h2>
+      <p class="kicker">A village in Gălbinași commune, Buzău County, out on the flat farmland of the Bărăgan Plain, south-east of Buzău.</p>
+      <p>Buzău is the nearest town for shops, the market, the hospital and the railway station. Main lines run from there to Bucharest, Brașov and the Black Sea. Inland, the Buzău Mountains and the curve of the Carpathians start within the hour. Bucharest's Otopeni airport is under two hours away by road.</p>
+      <p>Buzău is known across Romania for its <strong>covrigi</strong> (pretzels), so buy them warm from a street kiosk. Just north of the city are the Berca mud volcanoes, a strange grey landscape of bubbling cones.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>Buzău County</b><span class="small">Muntenia, south-east Romania</span></div>
+      <div class="fact"><b>EET · UTC+2</b><span class="small">Clocks go forward and back on the same dates as the UK</span></div>
+      <div class="fact"><b>Lei (RON)</b><span class="small">Card is accepted almost everywhere. Carry some cash for markets.</span></div>
+      <div class="fact"><b>112</b><span class="small">Police, ambulance and fire</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.wx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px}
+.now{background:var(--blue);color:#fff;border-radius:18px;padding:22px;position:relative;overflow:hidden}
+.now .temp{font-family:Archivo;font-size:clamp(64px,10vw,96px);font-weight:800;line-height:1}
+.now .cond{font-size:20px;font-weight:600;margin:6px 0 14px}
+.now .row{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:#d3ddff}
+.now .vs{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;color:#d3ddff}
+.now .ico{position:absolute;right:16px;top:14px;font-size:0}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 6px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
+.day b{font-size:14px}
+.day .hi{font-family:Archivo;font-size:22px;font-weight:800}
+.day .lo{color:var(--mute);font-size:14px}
+.day .rain{font-size:12px;color:var(--link);font-weight:600}
+@media(max-width:860px){.wx{grid-template-columns:1fr}.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:420px){.days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="sec alt" id="weather">
+  <div class="wrap">
+    <h2>Weather in Tăbărăști</h2>
+    <p class="kicker">Live from Open-Meteo, with today in Manchester alongside for comparison.</p>
+    <div class="wx">
+      <div class="now" id="wxNow"><div class="temp">--°</div><div class="cond">Loading the forecast…</div></div>
+      <div class="days" id="wxDays"></div>
+    </div>
+    <p class="small" style="margin-top:12px">Weather data: <a href="https://open-meteo.com/">Open-Meteo</a>. Official Romanian warnings (yellow, orange and red codes) come from <a href="https://www.meteoromania.ro/">ANM, Meteo Romania</a>.</p>
+  </div>
+</section>
+
+<style>
+.news{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.news h3{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.news h3::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--red)}
+.news .col:last-child h3::before{background:var(--blue)}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.items li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.items a.t{font-weight:600;text-decoration:none;color:var(--ink);display:block}
+.items a.t:hover{text-decoration:underline}
+.items .meta{font-size:13px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+.items .meta a{color:var(--link)}
+@media(max-width:860px){.news{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="news">
+  <div class="wrap">
+    <h2>News</h2>
+    <p class="kicker">Headlines refresh every few hours. Romanian stories have a <em>Translate</em> link next to them.</p>
+    <div class="news">
+      <div class="col"><h3>Buzău &amp; local</h3><ul class="items" id="newsLocal"><li>Loading…</li></ul></div>
+      <div class="col"><h3>Romania</h3><ul class="items" id="newsNat"><li>Loading…</li></ul></div>
+    </div>
+    <p class="small" id="newsUpd" style="margin-top:12px"></p>
+  </div>
+</section>
+
+<style>
+.place{position:relative;overflow:hidden}
+.place::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--c,var(--blue))}
+.place .drive{font-family:Archivo;font-weight:800;font-size:15px;color:var(--c,var(--blue))}
+:root[data-theme=dark] .place .drive,.place .drive{filter:none}
+.place .go{margin-top:auto;font-weight:600;font-size:14px}
+</style>
+<section class="sec alt" id="places">
+  <div class="wrap">
+    <h2>Places to visit</h2>
+    <p class="kicker">Day trips and weekends from Tăbărăști. Drive times are rough. Tap <em>Directions</em> for today's real time.</p>
+    <div class="grid" id="placeGrid"></div>
+  </div>
+</section>
+
+<style>
+.hike .peak{font-family:Archivo;font-size:28px;font-weight:800;color:var(--blue)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hike .peak{color:var(--yellow)}}
+:root[data-theme=dark] .hike .peak{color:var(--yellow)}
+.lvl{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--soft);border:1px solid var(--line)}
+.safety{margin-top:18px;background:var(--red);color:#fff;border-radius:18px;padding:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.safety b{font-family:Archivo;font-size:28px;display:block}
+.safety p{margin:0;font-size:15px;color:#ffe3e6}
+.safety a{color:#fff}
+</style>
+<section class="sec" id="hiking">
+  <div class="wrap">
+    <h2>Hiking in Romania</h2>
+    <p class="kicker">The Carpathians start an hour from home. Routes are marked with painted stripes, crosses, triangles and dots in red, blue or yellow. Follow one symbol for the whole route.</p>
+    <div class="grid" id="hikeGrid"></div>
+    <div class="safety">
+      <div><b>0SALVAMONT</b><p>Mountain rescue: <strong>0725 826 668</strong>. Spell "SALVAMONT" on the keypad after the 0. You can also call 112.</p></div>
+      <div><b>Bears</b><p>Romania has Europe's largest brown bear population. Walk in a group, make noise in forest, and never leave food out.</p></div>
+      <div><b>Sheepdogs</b><p>Give sheepfolds (stâne) a wide berth. Stand still, don't run, and call for the shepherd ("Ciobane!").</p></div>
+      <div><b>Maps</b><p><a href="https://mapy.com/">Mapy.com</a> has the marked trails, and <a href="https://muntii-nostri.ro/">Munții Noștri</a> has route descriptions. Check the weather before going high.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.food{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;border-top:6px solid var(--c)}
+.dish h3{font-size:22px}
+.dish .en{font-weight:600;color:var(--mute);font-size:14px;margin:2px 0 8px}
+.dish p{margin:0;font-size:15px}
+</style>
+<section class="sec alt" id="food">
+  <div class="wrap">
+    <h2>Romanian food</h2>
+    <p class="kicker">Hearty, smoky and heavy on soured cream. Start with these.</p>
+    <div class="food" id="foodGrid"></div>
+  </div>
+</section>
+
+<style>
+.fl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+.form{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:12px}
+.form .r{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.form label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{background:var(--soft);border:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{background:var(--yellow);color:#0b1533}
+.links a.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+.routes{display:grid;gap:10px}
+.route{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;gap:14px;align-items:center}
+.route .code{font-family:Archivo;font-weight:800;font-size:26px;color:#fff;background:var(--navy);border-radius:10px;padding:6px 10px;flex:none}
+.fx{background:var(--blue);color:#fff;border-radius:18px;padding:18px;margin-top:14px}
+.fx h3{margin-bottom:8px}
+.fx .r{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center}
+.fx input{background:#fff;color:#0b1533;border:0;width:100%}
+.fx .lab{font-size:13px;color:#c9d6ff}
+@media(max-width:860px){.fl{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="flights">
+  <div class="wrap">
+    <h2>Flights home and back</h2>
+    <p class="kicker">Ryanair and Wizz Air fly direct to Bucharest Otopeni (OTP) from the North and Midlands. The flight takes about 3 hours 20 minutes. Pick your airport and dates, then compare prices on several sites in one go.</p>
+    <div class="fl">
+      <form class="form" id="flForm">
+        <div><div class="small" style="font-weight:600;margin-bottom:4px">From</div><div class="seg" id="from">
+          <button type="button" data-v="MAN" aria-pressed="true">Manchester</button><button type="button" data-v="LBA" aria-pressed="false">Leeds Bradford</button><button type="button" data-v="BHX" aria-pressed="false">Birmingham</button></div></div>
+        <div><div class="small" style="font-weight:600;margin-bottom:4px">To</div><div class="seg" id="to">
+          <button type="button" data-v="OTP" aria-pressed="true">Bucharest OTP</button><button type="button" data-v="CLJ" aria-pressed="false">Cluj CLJ</button><button type="button" data-v="IAS" aria-pressed="false">Iași IAS</button></div></div>
+        <div class="r"><label>Out<input type="date" id="dOut"></label><label>Back<input type="date" id="dIn"></label></div>
+        <div class="r"><label>Adults<input type="number" id="pax" min="1" max="9" value="2" inputmode="numeric"></label><label>Trip<select id="trip"><option value="r">Return</option><option value="o">One way</option></select></label></div>
+        <div class="links" id="flLinks"></div>
+        <p class="small" style="margin:0">Each button opens the search on that site with your choices filled in. Tip: switch on Google Flights price tracking for a route, and it emails you when the fare drops.</p>
+      </form>
+      <div>
+        <div class="routes">
+          <div class="route"><span class="code">MAN</span><div><b>Manchester → Bucharest</b><div class="small">Ryanair direct, usually daily</div></div></div>
+          <div class="route"><span class="code">LBA</span><div><b>Leeds Bradford → Bucharest</b><div class="small">Ryanair and Wizz Air direct, several a week</div></div></div>
+          <div class="route"><span class="code">BHX</span><div><b>Birmingham → Bucharest</b><div class="small">Ryanair and Wizz Air direct, around 10 a week</div></div></div>
+        </div>
+        <p class="small">Schedules change each season, so check the airline sites. From Otopeni to Tăbărăști is about 1¾ hours by car on the DN2/E85.</p>
+        <div class="fx">
+          <h3>Pounds ↔ lei</h3>
+          <div class="r"><label><span class="lab">GBP £</span><input id="gbp" type="number" inputmode="decimal" value="100"></label><span aria-hidden="true">⇄</span><label><span class="lab">RON lei</span><input id="ron" type="number" inputmode="decimal"></label></div>
+          <p class="lab" id="fxNote" style="margin:8px 0 0">Loading today's rate…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.ph-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.ph-tools input{flex:1 1 240px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:14px}
+.chips button{flex:none;background:var(--card);border:1px solid var(--line);min-height:38px;font-size:14px}
+.chips button[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.phr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.p .a{font-weight:800;font-size:19px;font-family:Archivo}
+.p .b{color:var(--mute)}
+.p .say{font-size:13px;color:var(--mute);font-style:italic;grid-column:1}
+.p button{grid-row:1/4;grid-column:2;width:48px;height:48px;padding:0;justify-content:center;border-radius:50%;background:var(--blue);color:#fff}
+.p button.on{background:var(--red)}
+.tr{margin-top:22px;background:var(--navy);color:#fff;border-radius:18px;padding:18px;display:grid;gap:10px}
+.tr textarea{font:inherit;font-size:16px;border:0;border-radius:10px;padding:10px;min-height:80px;width:100%;resize:vertical;color:#0b1533;background:#fff}
+.tr .links a{background:var(--yellow);color:#0b1533}
+.swap{background:var(--yellow);color:#0b1533}
+</style>
+<section class="sec alt" id="phrases">
+  <div class="wrap">
+    <h2>Words &amp; phrases</h2>
+    <p class="kicker">Everyday Romanian, with a rough guide to saying it. Tap ▶ to hear a native-sounding voice. Search in English or Romanian. Diacritics are optional, so "multumesc" finds "mulțumesc".</p>
+    <div class="ph-tools">
+      <input id="q" type="search" placeholder="Search, e.g. thank you, apă, vet" aria-label="Search phrases">
+      <button class="swap" id="dir" type="button" aria-label="Swap language order">EN → RO</button>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="phr" id="phr"></div>
+    <p class="small" id="phCount"></p>
+    <div class="tr">
+      <h3>Translate anything</h3>
+      <textarea id="trText" placeholder="Type English or Romanian…" aria-label="Text to translate"></textarea>
+      <div class="links"><a class="btn" id="toRo" href="#">English → Romanian</a><a class="btn" id="toEn" href="#">Romanian → English</a><button type="button" class="btn alt" id="speak" style="background:#fff;color:#0b1533">▶ Say it in Romanian</button></div>
+      <p class="small" style="color:#c5d1f5;margin:0">This opens Google Translate in a new tab. "Say it" reads your text aloud with your device's Romanian voice, if it has one.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--navy);color:#c5d1f5;padding:26px 0 34px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+footer a{color:#fff}
+</style>
+<div class="stripe"></div>
+<footer><div class="wrap">
+  <span>© Steve Cunningham · An English Romanian</span>
+  <span><a href="https://stevecunningham.org">Home</a> · <a href="https://hiking.stevecunningham.org">Hiking</a> · <a href="https://table.stevecunningham.org">Table</a> · <a href="https://liverpool.stevecunningham.org">Liverpool</a></span>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LAT=45.0795,LON=26.9194;
+
+// clocks
+const tick=()=>{const f=tz=>new Date().toLocaleTimeString('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit'});$('#tRO').textContent=f('Europe/Bucharest');$('#tUK').textContent=f('Europe/London')};
+tick();setInterval(tick,20000);
+
+// weather
+const WMO={0:['Clear sky','☀️'],1:['Mostly clear','🌤️'],2:['Partly cloudy','⛅'],3:['Overcast','☁️'],45:['Fog','🌫️'],48:['Freezing fog','🌫️'],51:['Light drizzle','🌦️'],53:['Drizzle','🌦️'],55:['Heavy drizzle','🌧️'],56:['Freezing drizzle','🌧️'],57:['Freezing drizzle','🌧️'],61:['Light rain','🌦️'],63:['Rain','🌧️'],65:['Heavy rain','🌧️'],66:['Freezing rain','🌧️'],67:['Freezing rain','🌧️'],71:['Light snow','🌨️'],73:['Snow','🌨️'],75:['Heavy snow','❄️'],77:['Snow grains','🌨️'],80:['Showers','🌦️'],81:['Showers','🌧️'],82:['Violent showers','⛈️'],85:['Snow showers','🌨️'],86:['Snow showers','❄️'],95:['Thunderstorm','⛈️'],96:['Thunderstorm, hail','⛈️'],99:['Thunderstorm, hail','⛈️']};
+const w=c=>WMO[c]||['—',''];
+(async()=>{
+  try{
+    const base='https://api.open-meteo.com/v1/forecast?current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m&wind_speed_unit=mph';
+    const [ro,uk]=await Promise.all([
+      fetch(`${base}&latitude=${LAT}&longitude=${LON}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=Europe%2FBucharest&forecast_days=7`).then(r=>r.json()),
+      fetch(`${base}&latitude=53.36&longitude=-2.27&timezone=Europe%2FLondon`).then(r=>r.json()).catch(()=>null)]);
+    const c=ro.current,d=ro.daily,[txt,ico]=w(c.weather_code);
+    const hm=s=>s.slice(11,16);
+    $('#wxNow').innerHTML=`<div class="temp">${Math.round(c.temperature_2m)}°C</div><div class="cond">${ico} ${esc(txt)}</div>
+      <div class="row"><span>Feels like ${Math.round(c.apparent_temperature)}°</span><span>Wind ${Math.round(c.wind_speed_10m)} mph</span><span>Humidity ${c.relative_humidity_2m}%</span><span>Sunrise ${hm(d.sunrise[0])} · Sunset ${hm(d.sunset[0])}</span></div>
+      ${uk?`<div class="vs">Manchester right now: <strong>${Math.round(uk.current.temperature_2m)}°C</strong>, ${esc(w(uk.current.weather_code)[0].toLowerCase())}</div>`:''}`;
+    $('#wxDays').innerHTML=d.time.map((t,i)=>{const [dt,di]=w(d.weather_code[i]);const day=i?new Date(t+'T12:00').toLocaleDateString('en-GB',{weekday:'short'}):'Today';
+      return `<div class="day" title="${esc(dt)}"><b>${day}</b><span style="font-size:26px" aria-label="${esc(dt)}">${di}</span><span class="hi">${Math.round(d.temperature_2m_max[i])}°</span><span class="lo">${Math.round(d.temperature_2m_min[i])}°</span><span class="rain">${d.precipitation_probability_max[i]??0}% rain</span></div>`}).join('');
+  }catch(e){$('#wxNow').innerHTML='<div class="cond">The forecast couldn\'t load. Try again shortly.</div>'}
+})();
+
+// news
+const ago=iso=>{if(!iso)return '';const m=(Date.now()-new Date(iso))/6e4;return m<60?Math.max(1,Math.round(m))+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'};
+const trUrl=t=>'https://translate.google.com/?sl=ro&tl=en&op=translate&text='+encodeURIComponent(t);
+const safe=u=>/^https:\/\//.test(u)?u:'#';
+const newsList=(el,items)=>{el.innerHTML=items.length?items.slice(0,12).map(n=>`<li><a class="t" href="${esc(safe(n.link))}" rel="noopener" target="_blank">${esc(n.title)}</a><div class="meta"><span>${esc(n.source)}</span><span>${ago(n.when)}</span>${n.lang==='ro'?`<a href="${esc(trUrl(n.title))}" target="_blank" rel="noopener">Translate</a>`:''}</div></li>`).join(''):'<li>No headlines right now.</li>'};
+fetch('news.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(n=>{newsList($('#newsLocal'),n.local||[]);newsList($('#newsNat'),n.national||[]);
+  if(n.updated)$('#newsUpd').textContent='Headlines via Google News, last refreshed '+new Date(n.updated).toLocaleString('en-GB',{timeZone:'Europe/London',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' UK time.'})
+  .catch(()=>{$('#newsLocal').innerHTML=$('#newsNat').innerHTML='<li>Headlines will appear after the next refresh.</li>'});
+
+// places
+const PLACES=[
+ {n:'Berca mud volcanoes',ro:'Vulcanii Noroioși',d:'about 1 hr',c:'#6b6f7a',t:'Grey, moon-like hills where cold mud bubbles up through small cones. Go on a dry day and wear old shoes.',q:'Vulcanii Noroiosi Berca'},
+ {n:'Lake Siriu & the Buzău valley',ro:'Lacul Siriu',d:'about 1¾ hrs',c:'#1c7c54',t:'A long reservoir in the mountains on the scenic DN10 towards Brașov. Viewpoints, fish restaurants, and walks up to Lacul Vulturilor.',q:'Lacul Siriu'},
+ {n:'Therme București',ro:'Balotești, Ilfov',d:'about 1¾ hrs',c:'#0aa3a3',t:'A huge glass spa just north of Bucharest. Thermal pools, saunas, slides and palm trees, at about 30°C all year. Book a timed ticket online.',q:'Therme Bucuresti'},
+ {n:'Bucharest',ro:'București',d:'about 1¾ hrs',c:'#002B7F',t:'The Old Town, the vast Palace of Parliament, Herăstrău Park and the Village Museum. The Christmas market fills Piața Constituției in December.',q:'Bucuresti Centrul Vechi'},
+ {n:'Brașov',ro:'Brașov',d:'about 2¾ hrs',c:'#CE1126',t:'A Saxon old town under the Tâmpa hill and its Hollywood-style sign. See the Black Church and Piața Sfatului, and take the cable car for the view.',q:'Piata Sfatului Brasov'},
+ {n:'Bran Castle',ro:'Castelul Bran',d:'about 3½ hrs',c:'#7a3e1d',t:'The clifftop castle sold as "Dracula\'s castle". Pair it with Râșnov fortress nearby and go early to beat the coaches.',q:'Castelul Bran'},
+ {n:'Sinaia & Peleș Castle',ro:'Castelul Peleș',d:'about 3 hrs',c:'#8a6d1f',t:'A fairy-tale royal palace in the Prahova valley. Take the gondola from Sinaia up into the Bucegi mountains.',q:'Castelul Peles Sinaia'},
+ {n:'The Black Sea coast',ro:'Litoralul',d:'about 3 hrs',c:'#0077b6',t:'Constanța\'s old town and casino, Mamaia\'s beach strip, and the bohemian end at 2 Mai and Vama Veche. The season runs from June to early September.',q:'Mamaia'},
+ {n:'Danube Delta',ro:'Delta Dunării',d:'about 3 hrs to Tulcea',c:'#2a9d8f',t:'Reedbeds, pelicans and fishing villages reached only by boat. Base yourself in Tulcea or stay a night or two in Sulina, Crișan or Mila 23.',q:'Tulcea'},
+ {n:'Sibiu',ro:'Sibiu',d:'about 5 hrs',c:'#b5651d',t:'Pastel squares, rooftop "eyes" and the Bridge of Lies. The base for the Transfăgărășan road, which is open roughly July to October.',q:'Piata Mare Sibiu'},
+ {n:'Sighișoara',ro:'Sighișoara',d:'about 4½ hrs',c:'#9b2226',t:'A lived-in medieval citadel with a clock tower, covered stairs and Vlad Țepeș\'s birthplace. Saxon fortified churches like Biertan are close by.',q:'Cetatea Sighisoara'},
+];
+$('#placeGrid').innerHTML=PLACES.map(p=>`<article class="card place" style="--c:${p.c}"><span class="tag">${esc(p.ro)}</span><h3>${esc(p.n)}</h3><span class="drive">🚗 ${esc(p.d)}</span><p>${esc(p.t)}</p><a class="go" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent('Tăbărăști, Buzău')}&destination=${encodeURIComponent(p.q)}" target="_blank" rel="noopener">Directions →</a></article>`).join('');
+
+// hiking
+const HIKES=[
+ {n:'Buzău Mountains',p:'Penteleu 1,772 m',l:'Easy–moderate',d:'Closest to home, about 1½–2 hrs',t:'Quiet grassy ridges and beech forest. The Siriu side has the walk to Lacul Vulturilor, the Lake of Eagles, a small lake high on the ridge.'},
+ {n:'Ciucaș',p:'Vârful Ciucaș 1,954 m',l:'Moderate',d:'about 2½ hrs',t:'Weird conglomerate towers like Tigăile Mari, big views and a mountain hut (Cabana Ciucaș). A good first "proper" Carpathian day.'},
+ {n:'Bucegi',p:'Vârful Omu 2,505 m',l:'Moderate–hard',d:'about 3 hrs',t:'A high plateau with the Babele rocks and the Sphinx. Ride the cable car from Bușteni or Sinaia, or climb the valleys from below.'},
+ {n:'Piatra Craiului',p:'La Om 2,238 m',l:'Hard, exposed',d:'about 3¼ hrs',t:'A narrow limestone ridge above Zărnești, one of Romania\'s finest walks. Some sections have chains. Only go in good, dry weather.'},
+ {n:'Făgăraș',p:'Moldoveanu 2,544 m',l:'Hard, multi-day',d:'about 5 hrs',t:'Romania\'s highest summits on a long alpine ridge. Drive up to Bâlea Lac on the Transfăgărășan in summer for a high start.'},
+ {n:'Postăvarul, Brașov',p:'Postăvarul 1,799 m',l:'Easy–moderate',d:'about 2¾ hrs',t:'Walk up from Poiana Brașov through forest for a big view over the city. Or start with Tâmpa, right in Brașov itself.'},
+];
+$('#hikeGrid').innerHTML=HIKES.map(h=>`<article class="card hike"><span class="tag">${esc(h.d)}</span><h3>${esc(h.n)}</h3><span class="peak">${esc(h.p)}</span><span><span class="lvl">${esc(h.l)}</span></span><p>${esc(h.t)}</p></article>`).join('');
+
+// food
+const FOOD=[
+ {n:'Sarmale',e:'Cabbage rolls',c:'#CE1126',t:'Pickled cabbage leaves stuffed with pork and rice, slow-cooked and served with mămăligă and soured cream. Christmas on a plate.'},
+ {n:'Mici',e:'Grilled skinless sausages',c:'#C8102E',t:'Garlicky minced-meat rolls straight off the grill, with mustard, bread and a cold beer. Every barbecue and every fair has them.'},
+ {n:'Ciorbă de burtă',e:'Tripe soup',c:'#FCD116',t:'Sour, creamy and garlicky. Add vinegar, chilli and smântână to taste. Romanians swear by it for hangovers.'},
+ {n:'Ciorbă de perișoare',e:'Meatball soup',c:'#FCD116',t:'A sour broth soured with borș and full of little meatballs. Most restaurants serve some kind of ciorbă every day.'},
+ {n:'Mămăligă',e:'Polenta',c:'#FCD116',t:'Cornmeal porridge served soft or set and sliced. It goes with almost everything, and with brânză and smântână it\'s a meal in itself.'},
+ {n:'Covrigi de Buzău',e:'Buzău pretzels',c:'#002B7F',t:'Buzău\'s claim to fame: chewy, ring-shaped pretzels sprinkled with salt or seeds. Buy them warm and buy a bag.'},
+ {n:'Zacuscă',e:'Roasted vegetable spread',c:'#002B7F',t:'Roast aubergine, peppers and onion cooked down into a rich spread. Families make jars of it every autumn. Eat it on fresh bread.'},
+ {n:'Papanași',e:'Doughnuts with cream & jam',c:'#012169',t:'Fried cheese doughnuts topped with soured cream and sour-cherry or blueberry jam. Easily big enough to share.'},
+ {n:'Cozonac',e:'Sweet bread',c:'#012169',t:'A rich, plaited loaf swirled with walnut or cocoa filling, baked for Christmas and Easter.'},
+ {n:'Plăcintă',e:'Filled pastry',c:'#C8102E',t:'Flaky pies with cheese, apple or pumpkin. Buy them from bakeries and roadside stalls.'},
+];
+$('#foodGrid').innerHTML=FOOD.map(f=>`<article class="dish" style="--c:${f.c}"><h3>${esc(f.n)}</h3><div class="en">${esc(f.e)}</div><p>${esc(f.t)}</p></article>`).join('');
+
+// flights
+let from='MAN',to='OTP';
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
+const t0=new Date();const o=new Date(t0);o.setDate(o.getDate()+30);const b=new Date(o);b.setDate(b.getDate()+7);
+$('#dOut').value=iso(o);$('#dIn').value=iso(b);$('#dOut').min=iso(t0);$('#dIn').min=iso(t0);
+function flLinks(){
+  const out=$('#dOut').value,back=$('#dIn').value,pax=Math.min(9,Math.max(1,+$('#pax').value||1)),ret=$('#trip').value==='r'&&back;
+  const ss=s=>s.slice(2).replace(/-/g,'');
+  const L=[
+   ['Google Flights',`https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights from ${from} to ${to} on ${out}${ret?` returning ${back}`:' one way'} for ${pax} adults`)}`],
+   ['Skyscanner',`https://www.skyscanner.net/transport/flights/${from.toLowerCase()}/${to.toLowerCase()}/${ss(out)}/${ret?ss(back)+'/':''}?adultsv2=${pax}&currency=GBP`],
+   ['Kayak',`https://www.kayak.co.uk/flights/${from}-${to}/${out}${ret?'/'+back:''}/${pax}adults?sort=price_a`],
+   ['Ryanair',`https://www.ryanair.com/gb/en/trip/flights/select?adults=${pax}&dateOut=${out}${ret?`&dateIn=${back}`:''}&isReturn=${!!ret}&originIata=${from}&destinationIata=${to}`],
+   ['Wizz Air',`https://wizzair.com/en-gb/booking/select-flight/${from}/${to}/${out}/${ret?back:'null'}/${pax}/0/0/null`],
+   ['Cheapest month',`https://www.skyscanner.net/transport/flights/${from.toLowerCase()}/${to.toLowerCase()}/?oym=${ss(out).slice(0,4)}${ret?`&iym=${ss(back).slice(0,4)}`:''}&rtn=${ret?1:0}&adultsv2=${pax}`,1],
+  ];
+  $('#flLinks').innerHTML=L.map(([n,u,a])=>`<a class="btn${a?' alt':''}" href="${esc(u)}" target="_blank" rel="noopener">${n}</a>`).join('');
+  $('#dIn').disabled=$('#trip').value==='o';
+}
+for(const id of ['from','to'])$('#'+id).addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;for(const y of $('#'+id).children)y.setAttribute('aria-pressed',y===x);if(id==='from')from=x.dataset.v;else to=x.dataset.v;flLinks()});
+for(const id of ['dOut','dIn','pax','trip'])$('#'+id).addEventListener('input',flLinks);
+$('#flForm').addEventListener('submit',e=>e.preventDefault());
+flLinks();
+
+// currency
+let rate=null;
+const conv=src=>{if(!rate)return;if(src==='g'){const v=parseFloat($('#gbp').value);$('#ron').value=isNaN(v)?'':(v*rate).toFixed(2)}else{const v=parseFloat($('#ron').value);$('#gbp').value=isNaN(v)?'':(v/rate).toFixed(2)}};
+$('#gbp').addEventListener('input',()=>conv('g'));$('#ron').addEventListener('input',()=>conv('r'));
+fetch('https://api.frankfurter.app/latest?from=GBP&to=RON').then(r=>r.json()).then(j=>{rate=j.rates.RON;conv('g');$('#fxNote').textContent=`£1 = ${rate.toFixed(4)} lei · European Central Bank rate for ${new Date(j.date).toLocaleDateString('en-GB',{day:'numeric',month:'short'})}. Card and exchange rates will be a little worse.`})
+ .catch(()=>{$('#fxNote').textContent='The rate couldn\'t load. Try again later.'});
+
+// phrases
+const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const slug=s=>fold(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
+let PH=[],cat='All',enFirst=true,player=new Audio(),playing=null;
+const roVoice=()=>speechSynthesis?.getVoices?.().find(v=>/^ro/i.test(v.lang));
+function speak(text,btn){
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ro-RO';const v=roVoice();if(v)u.voice=v;u.rate=.9;
+    if(btn){u.onend=u.onerror=()=>btn.classList.remove('on')}speechSynthesis.speak(u)}catch(e){btn?.classList.remove('on')}}
+function play(p,btn){
+  document.querySelectorAll('.p button.on').forEach(x=>x.classList.remove('on'));
+  player.pause();btn.classList.add('on');
+  player=new Audio('audio/'+slug(p.ro)+'.mp3');
+  player.onended=()=>btn.classList.remove('on');
+  player.onerror=()=>speak(p.ro,btn);
+  player.play().catch(()=>speak(p.ro,btn));
+}
+function renderPh(){
+  const q=fold($('#q').value.trim());
+  const list=PH.filter(p=>(cat==='All'||p.c===cat)&&(!q||fold(p.en+' '+p.ro).includes(q)));
+  $('#phr').innerHTML=list.map((p,i)=>`<div class="p"><span class="a" lang="${enFirst?'en':'ro'}">${esc(enFirst?p.en:p.ro)}</span><span class="b" lang="${enFirst?'ro':'en'}">${esc(enFirst?p.ro:p.en)}</span><span class="say">say: ${esc(p.say)}</span><button type="button" data-i="${PH.indexOf(p)}" aria-label="Play ${esc(p.ro)}">▶</button></div>`).join('')||'<p>No matches. Try the translate box below.</p>';
+  $('#phCount').textContent=list.length+' of '+PH.length+' phrases';
+}
+$('#phr').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b)play(PH[+b.dataset.i],b)});
+$('#q').addEventListener('input',renderPh);
+$('#dir').addEventListener('click',()=>{enFirst=!enFirst;$('#dir').textContent=enFirst?'EN → RO':'RO → EN';renderPh()});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;for(const x of $('#chips').children)x.setAttribute('aria-pressed',x===b);renderPh()});
+fetch('phrases.json').then(r=>r.json()).then(j=>{PH=j;const cats=['All',...new Set(j.map(p=>p.c))];
+  $('#chips').innerHTML=cats.map(c=>`<button type="button" data-c="${esc(c)}" aria-pressed="${c==='All'}">${esc(c)}</button>`).join('');renderPh()})
+  .catch(()=>{$('#phr').innerHTML='<p>Phrases couldn\'t load.</p>'});
+const trLinks=()=>{const t=encodeURIComponent($('#trText').value);$('#toRo').href=`https://translate.google.com/?sl=en&tl=ro&op=translate&text=${t}`;$('#toEn').href=`https://translate.google.com/?sl=ro&tl=en&op=translate&text=${t}`};
+$('#trText').addEventListener('input',trLinks);trLinks();
+for(const id of ['toRo','toEn'])$('#'+id).target='_blank';
+$('#speak').addEventListener('click',()=>{const t=$('#trText').value.trim();if(t)speak(t)});
+}
+</script>
+</body>
+</html>
