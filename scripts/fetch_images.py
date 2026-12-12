@@ -68,6 +68,8 @@ def search_file(text):
 
 
 def candidates(entry):
+    if entry.get("search"):
+        yield from search_file(entry["search"])
     if entry.get("file"):
         yield entry["file"].removeprefix("File:")
         return
@@ -100,7 +102,7 @@ def main():
     force = "--force" in sys.argv
     for e in entries:
         k, path = e["key"], os.path.join(IMG, e["key"] + ".jpg")
-        sig = json.dumps([e.get("file"), e["titles"]], ensure_ascii=False)
+        sig = json.dumps([e.get("file"), e.get("search"), e["titles"]], ensure_ascii=False)
         if not force and os.path.exists(path) and credits.get(k, {}).get("sig") == sig:
             continue
         print("•", k)
