@@ -506,9 +506,9 @@ function showRates(j){
       const mn=Math.min(...ser),mx=Math.max(...ser);bars=`<div class="spark" aria-hidden="true">${ser.map(x=>`<i style="height:${mx>mn?15+85*(x-mn)/(mx-mn):50}%"></i>`).join('')}</div>`}
     return `<div class="rate"><span class="cur">${c}</span><div><div class="name">1 ${NAMES[c]}</div>${bars}</div><span class="v">${v.toFixed(4)} lei</span>${chg?`<span class="chg">${chg}</span>`:''}</div>`}).join('');
   $('#otherRates').innerHTML=Object.entries(j.rates).filter(([c,v])=>v&&!['GBP','EUR','USD'].includes(c)).map(([c,v])=>`<span>1 ${c} = ${v.toFixed(4)} lei</span>`).join('');
-  $('#rateKicker').textContent=`Official National Bank of Romania (BNR) reference rates for ${dfmt(j.date)}. They're published each working day around 1pm Romanian time. Banks and card providers add their own margin.`;
+  $('#rateKicker').textContent=j.source==='ECB'?`European Central Bank reference rates for ${dfmt(j.date)}. Banks and card providers add their own margin.`:`Official National Bank of Romania (BNR) reference rates for ${dfmt(j.date)}. They're published each working day around 1pm Romanian time. Banks and card providers add their own margin.`;
   rate=j.rates.GBP;conv('g');quick();
-  $('#fxNote').textContent=`£1 = ${rate.toFixed(4)} lei (BNR, ${dfmt(j.date)}). Your card or the exchange kiosk will give a little less.`;
+  $('#fxNote').textContent=`£1 = ${rate.toFixed(4)} lei (${j.source||'ECB'}, ${dfmt(j.date)}). Your card or the exchange kiosk will give a little less.`;
 }
 fetch('rates.json',{cache:'no-cache'}).then(r=>r.ok?r.json():Promise.reject()).then(showRates).catch(()=>
   fetch('https://api.frankfurter.dev/v1/latest?base=GBP&symbols=RON').then(r=>r.json()).then(g=>

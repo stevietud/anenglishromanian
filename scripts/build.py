@@ -109,12 +109,19 @@ def fetch_news():
 def fetch_rates():
     """Official National Bank of Romania (BNR) reference rates: lei per unit of each currency, last 10 days."""
     import urllib.request, xml.etree.ElementTree as ET
-    try:
-        req = urllib.request.Request("https://www.bnr.ro/nbrfxrates10days.xml", headers={"User-Agent": "Mozilla/5.0"})
-        root = ET.fromstring(urllib.request.urlopen(req, timeout=30).read())
-    except Exception as e:
-        print("rates failed:", e)
-        return
+    root = None
+    for url in ("https://www.bnr.ro/nbrfxrates10days.xml", "https://curs.bnr.ro/nbrfxrates10days.xml",
+                "https://www.bnr.ro/nbrfxrates.xml", "https://curs.bnr.ro/nbrfxrates.xml"):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AnEnglishRomanian", "Accept": "application/xml,text/xml"})
+            data = urllib.request.urlopen(req, timeout=30).read()
+            root = ET.fromstring(data.lstrip(b"\xef\xbb\xbf").strip())
+            print("rates from", url)
+            break
+        except Exception as e:
+            print("rates source failed:", url, e, (data[:80] if "data" in dir() else b""))
+    if root is None:
+        return fetch_rates_ecb()
     ns = {"b": root.tag.split("}")[0].strip("{")}
     days = []
     for cube in root.iter("{%s}Cube" % ns["b"]):
@@ -131,6 +138,24 @@ def fetch_rates():
            "history": [{"date": d["date"], "GBP": d["rates"].get("GBP"), "EUR": d["rates"].get("EUR")} for d in days]}
     json.dump(out, open(os.path.join(DIST, "rates.json"), "w"), indent=0)
     print("rates:", out["date"], out["rates"])
+
+
+def fetch_rates_ecb():
+    """Fallback: European Central Bank rates via Frankfurter, converted to lei per unit."""
+    import urllib.request, datetime as d
+    try:
+        end = d.date.today(); start = end - d.timedelta(days=16)
+        j = json.loads(urllib.request.urlopen(f"https://api.frankfurter.dev/v1/{start}..{end}?base=RON", timeout=30).read())
+    except Exception as e:
+        print("ECB rates failed:", e)
+        return
+    days = sorted(j["rates"].items())[-10:]
+    inv = lambda r, c: round(1 / r[c], 4) if r.get(c) else None
+    last = days[-1][1]
+    out = {"source": "ECB", "date": days[-1][0], "rates": {c: inv(last, c) for c in ["GBP", "EUR", "USD", "CHF", "HUF", "MDL"] if last.get(c)},
+           "history": [{"date": k, "GBP": inv(v, "GBP"), "EUR": inv(v, "EUR")} for k, v in days]}
+    json.dump(out, open(os.path.join(DIST, "rates.json"), "w"), indent=0)
+    print("rates (ECB):", out["date"], out["rates"])
 
 
 if __name__ == "__main__":
